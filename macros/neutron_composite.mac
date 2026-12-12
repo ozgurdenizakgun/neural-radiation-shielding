@@ -1,0 +1,13 @@
+# Cf-252 nötronları -> 10 cm PE + 5 cm PE(%5 B4C) + 2 cm W -> 20 cm su
+/shield/addLayer G4_POLYETHYLENE 100 mm
+/shield/addLayer PE_B4C_5 50 mm
+/shield/addLayer G4_W 20 mm
+/grid/lateralVoxels 16 16
+/grid/voxelSize 10 10 5 mm
+/grid/symmetry d4
+/phantom/material G4_WATER
+/phantom/depth 200 mm
+/run/initialize
+/control/execute macros/sources/cf252_beam.mac
+/run/printProgress 20000
+/run/beamOn 100000

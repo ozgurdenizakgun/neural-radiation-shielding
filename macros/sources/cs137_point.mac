@@ -1,0 +1,11 @@
+# Cs-137: 0.6617 MeV, zırhın 30 cm önünde noktasal kaynak, 14 derece yarı açılı koni.
+# GPS "iso" dağılımı geliş yönünü örnekler; +z'ye giden koni theta = 166..180 derecedir.
+# 4 pi kaynak için sonuçları katı açı kesriyle, (1 - cos 14)/2 = 0.01485, çarpın.
+/gps/particle gamma
+/gps/ene/type Mono
+/gps/ene/mono 0.6617 MeV
+/gps/pos/type Point
+/gps/pos/centre 0. 0. -30. cm
+/gps/ang/type iso
+/gps/ang/mintheta 166. deg
+/gps/ang/maxtheta 180. deg

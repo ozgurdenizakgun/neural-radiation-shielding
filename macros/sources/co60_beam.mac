@@ -1,0 +1,22 @@
+# Co-60: 1.1732 ve 1.3325 MeV çizgileri, 4 cm yarıçaplı paralel demet, +z.
+# Olay başına tek foton üretilir (çizgiler bozunma verimine göre seçilir);
+# bozunma başına değer için sonucu 0.9985 + 0.9998 = 1.9983 ile çarpın.
+/gps/source/clear
+/gps/source/add 0.9985
+/gps/particle gamma
+/gps/ene/type Mono
+/gps/ene/mono 1.1732 MeV
+/gps/pos/type Beam
+/gps/pos/shape Circle
+/gps/pos/centre 0. 0. -10. cm
+/gps/pos/radius 4. cm
+/gps/direction 0 0 1
+/gps/source/add 0.9998
+/gps/particle gamma
+/gps/ene/type Mono
+/gps/ene/mono 1.3325 MeV
+/gps/pos/type Beam
+/gps/pos/shape Circle
+/gps/pos/centre 0. 0. -10. cm
+/gps/pos/radius 4. cm
+/gps/direction 0 0 1

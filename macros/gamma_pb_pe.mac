@@ -1,0 +1,12 @@
+# Co-60 demeti -> 2 cm Pb + 5 cm PE -> 20 cm su
+/shield/addLayer G4_Pb 20 mm
+/shield/addLayer G4_POLYETHYLENE 50 mm
+/grid/lateralVoxels 16 16
+/grid/voxelSize 10 10 5 mm
+/grid/symmetry d4
+/phantom/material G4_WATER
+/phantom/depth 200 mm
+/run/initialize
+/control/execute macros/sources/co60_beam.mac
+/run/printProgress 100000
+/run/beamOn 1000000
