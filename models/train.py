@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import time
 from pathlib import Path
 
@@ -59,6 +60,8 @@ def main() -> None:
     parser.add_argument("--dropout", type=float, default=0.1)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
+    if args.base < 8 or args.base % 8:
+        parser.error("--base 8'in katı olmalı (GroupNorm 8 grup kullanır)")
 
     torch.manual_seed(args.seed)
     device = pick_device()
@@ -73,6 +76,7 @@ def main() -> None:
 
     directory = PROJECT / "runs" / args.name
     directory.mkdir(parents=True, exist_ok=True)
+    (directory / "best.pt").unlink(missing_ok=True)  # eski model yeni koşunun sonucu sanılmasın
     parameters = sum(p.numel() for p in model.parameters())
     print(f"{device}: {len(train)} eğitim, {len(val)} doğrulama, {parameters:,} parametre")
 
@@ -85,6 +89,8 @@ def main() -> None:
             "val": run_epoch(model, val_loader, val.shield_end, device),
             "seconds": time.perf_counter() - start,
         }
+        if not math.isfinite(record["train"]["total"] + record["val"]["total"]):
+            raise SystemExit(f"{epoch}. adımda kayıp sonsuz/NaN oldu; --lr değerini düşürün.")
         schedule.step()
         history.append(record)
         if record["val"]["total"] < best:

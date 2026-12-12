@@ -35,9 +35,22 @@ class Interrupted(Exception):
     """Kullanıcı koşuyu durdurdu."""
 
 
-def scenario_hash(scenario: dict) -> str:
-    """Fiziksel içerik değişirse eski sonuç geçersiz sayılır."""
-    return hashlib.sha256(json.dumps(scenario, sort_keys=True).encode()).hexdigest()[:16]
+def read_status(directory: Path, scenario: dict) -> dict | None:
+    """Senaryonun geçerli kaydı; yoksa ya da başka ayarlarla üretilmişse None.
+
+    Saklanan makro, bugünkü ayarların üreteceği makroyla karşılaştırılır. Böylece zırh,
+    kaynak, ızgara veya demet değişince eski sonuç geçersizleşir; train/val/test etiketi
+    gibi simülasyonu etkilemeyen değişiklikler ise koşuyu tekrarlatmaz.
+    """
+    try:
+        record = json.loads((directory / "status.json").read_text())
+        if record["status"] != "done":
+            return record
+        macro = (directory / "run.mac").read_text(encoding="utf-8")
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+    complete = (directory / "run.h5").exists() and (directory / "run.root").exists()
+    return record if complete and macro == macro_text(scenario, record["primaries"]) else None
 
 
 def write_atomic(path: Path, text: str) -> None:
@@ -86,17 +99,8 @@ class Runner:
 
     def status(self, scenario: dict) -> str:
         """done | failed | pending"""
-        directory = self.args.out / scenario["id"]
-        try:
-            record = json.loads((directory / "status.json").read_text())
-        except (FileNotFoundError, json.JSONDecodeError):
-            return "pending"
-        if record["scenario_hash"] != scenario_hash(scenario):
-            return "pending"
-        if record["status"] == "done":
-            complete = (directory / "run.h5").exists() and (directory / "run.root").exists()
-            return "done" if complete else "pending"
-        return record["status"]
+        record = read_status(self.args.out / scenario["id"], scenario)
+        return "pending" if record is None else record["status"]
 
     def simulate(
         self, scenario: dict, name: str, primaries: int, seed: int, timeout: float
@@ -172,13 +176,16 @@ class Runner:
             try:
                 record = self.attempt(scenario, attempt)
                 break
+            except Interrupted:
+                raise
             except common.BadRun as error:
                 errors.append(str(error))
+            except Exception as error:  # tek senaryonun hatası bütün geceyi durdurmamalı
+                errors.append(f"beklenmeyen {type(error).__name__}: {error}")
         else:
             record = {"status": "failed"}
         record |= {
             "id": scenario["id"],
-            "scenario_hash": scenario_hash(scenario),
             "binary_sha256": self.binary_hash,
             "threads": self.args.threads,
             "elapsed_s": time.monotonic() - start,

@@ -25,7 +25,6 @@ Zırhın önündeki hava skorlanmadığından maske orada kapalıdır.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 from pathlib import Path
 
@@ -147,15 +146,12 @@ def spectrum_edges(directory: Path) -> dict[str, np.ndarray]:
 
 def completed(raw: Path, scenarios: list[dict]) -> tuple[list[dict], set[str]]:
     """Bu senaryo listesiyle üretilmiş ve denetimden geçmiş koşular."""
-    from run_scenarios import scenario_hash
+    from run_scenarios import read_status
 
     ready, binaries = [], set()
     for scenario in scenarios:
-        path = raw / scenario["id"] / "status.json"
-        if not path.exists():
-            continue
-        record = json.loads(path.read_text())
-        if record["status"] == "done" and record["scenario_hash"] == scenario_hash(scenario):
+        record = read_status(raw / scenario["id"], scenario)
+        if record is not None and record["status"] == "done":
             ready.append(scenario)
             binaries.add(record["binary_sha256"])
     return ready, binaries
