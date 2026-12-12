@@ -1,6 +1,7 @@
 # Heterojen zırh için Geant4 tabanlı vekil model
 
-Durum: FAZ 1 (simülasyon çekirdeği) ve FAZ 2 (veri hattı, pilotla sınandı) hazır. `models/` FAZ 3'te dolacak.
+Durum: FAZ 1 ve FAZ 2 hazır, veri seti üretiliyor. FAZ 3 kodu yazıldı ve sınandı; tam veriyle
+eğitim henüz yapılmadı, bu yüzden model başarımı hakkında sonuç yoktur.
 
 ## Derleme ve çalıştırma
 
@@ -77,6 +78,21 @@ python data_pipeline/preprocess.py                  # data/dataset.h5 (X, hedefl
   etkileşim katsayısı ve saçılmamış kaynak akısıdır. Elektron yoğunluğu kanal değildir: yoğunluktan
   neredeyse türetilebilir, bor içeriğini de göstermez. PE ile PE + %5 B4C'nin Z_eff'i 5.444 / 5.437
   iken termal soğurması 0.027 / 1.645 cm⁻¹'dir; bunu yalnızca etkileşim kanalı ayırt eder.
+
+## FAZ 3: model
+
+```bash
+micromamba create -f environment-ml.yml && micromamba activate shieldnn
+pytest                                   # veri hattı ve model testleri (Geant4 gerekmez)
+python models/train.py --name unet       # runs/unet/best.pt, history.json
+```
+
+- **Ağ** (`models/unet3d.py`): 3B Residual U-Net + Squeeze-and-Excitation, 3.9 M parametre.
+  Parçacık türü ve enerji her bloğa FiLM ile girer. Darboğazdan ayrı bir başlık spektrumu verir.
+- **Simetri:** çıktı D4 üzerinde ortalanır; simetri öğrenilmez, garanti edilir. Girdiler zaten
+  simetrik olduğundan döndürme/yansıtma ile veri artırmanın burada etkisi olmazdı.
+- **Kayıp** (`models/losses.py`): Monte Carlo hatasına göre ağırlıklı log-doz (Huber), arayüzler
+  için komşu voksel farkı, zırh ve fantomda Geant4'ün verdiği depolanan enerji, spektrum.
 
 ## FAZ 4 ölçütü
 

@@ -1,0 +1,12 @@
+name: shieldnn
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - h5py
+  - uproot
+  - pytorch
+  - matplotlib-base
+  - pytest
+  - hypothesis
