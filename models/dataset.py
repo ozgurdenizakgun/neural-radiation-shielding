@@ -12,13 +12,18 @@ ARRAYS = ("X", "cond", "log_dose", "rel_error", "mask", "energy_MeV", "spec_gamm
 
 
 class DoseDataset(Dataset):
-    def __init__(self, path: Path, split: str):
+    """splits birden çok bölüm içerirse art arda eklenir; limit ilk örneklerle sınırlar."""
+
+    def __init__(self, path: Path, *splits: str, limit: int | None = None):
         with h5py.File(path) as f:
-            if split not in f:
-                raise ValueError(f"{path} içinde '{split}' bölümü yok")
-            group = f[split]
-            self.ids = [i.decode() for i in group["id"][:]]
-            data = {name: torch.from_numpy(group[name][:]) for name in ARRAYS}
+            missing = [s for s in splits if s not in f]
+            if missing or not splits:
+                raise ValueError(f"{path} içinde bölüm yok: {', '.join(missing)}")
+            self.ids = [i.decode() for s in splits for i in f[s]["id"][:]][:limit]
+            data = {
+                name: torch.from_numpy(np.concatenate([f[s][name][:limit] for s in splits]))[:limit]
+                for name in ARRAYS
+            }
             low, high = f.attrs["channel_low"], f.attrs["channel_high"]
             dz, dy, dx = f.attrs["voxel_mm_zyx"]
             self.shield_end = int(f.attrs["shield_end_slice"])

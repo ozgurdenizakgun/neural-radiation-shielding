@@ -1,7 +1,7 @@
 # Heterojen zırh için Geant4 tabanlı vekil model
 
-Durum: FAZ 1 ve FAZ 2 hazır, veri seti üretiliyor. FAZ 3 kodu yazıldı ve sınandı; tam veriyle
-eğitim henüz yapılmadı, bu yüzden model başarımı hakkında sonuç yoktur.
+Durum: FAZ 1 ve FAZ 2 hazır, veri seti üretiliyor. FAZ 3 ve FAZ 4 kodu yazıldı ve sınandı;
+tam veriyle eğitim henüz yapılmadı, bu yüzden model başarımı hakkında sonuç yoktur.
 
 ## Derleme ve çalıştırma
 
@@ -94,10 +94,29 @@ python models/train.py --name unet       # runs/unet/best.pt, history.json
 - **Kayıp** (`models/losses.py`): Monte Carlo hatasına göre ağırlıklı log-doz (Huber), arayüzler
   için komşu voksel farkı, zırh ve fantomda Geant4'ün verdiği depolanan enerji, spektrum.
 
-## FAZ 4 ölçütü
+Hızlı kontrol: `python models/train.py --smoke-test` eldeki en çok 5 örnekle 2 adım atıp durur.
 
-3D gamma index: **%3 / 5 mm**. Yanal voksel (10 mm) bu mesafeden büyük olduğundan değerlendirilen
-doz yanal yönde ara değerlenmelidir.
+## FAZ 4: fiziksel doğrulama
+
+```bash
+python evaluation/evaluate.py runs/unet/best.pt              # doğrulama bölümü (geliştirme)
+python evaluation/evaluate.py runs/unet/best.pt --split test # yalnızca en sonda, bir kez
+python evaluation/attenuation.py plan --material G4_Pb --energy 0.6617     # HVL/TVL serisi
+python evaluation/attenuation.py compare runs/unet/best.pt --material G4_Pb --energy 0.6617
+```
+
+Birden çok checkpoint verilirse Deep Ensemble, varsayılan olarak da MC Dropout uygulanır.
+
+- **3D gamma index (%3 / 5 mm, global, eşik %10):** referans Geant4'tür. Yanal voksel (10 mm) mesafe
+  ölçütünden büyük olduğundan model dozu 1 mm adımla ara değerlenir; zırhta katmanlar ayrı aranır.
+- **Gürültü tavanı:** model kusursuz olsaydı Geant4 gürültüsü yüzünden beklenecek geçme oranı.
+  Model kendi tahminini doğru varsayarak hesaplanır; sonuç %100 yerine bu değerle kıyaslanmalıdır.
+- **Basit model:** komşularını görmeyen ikinci derece regresyon. U-Net onu geçmek zorundadır.
+- **Ayrıca:** derinlik-doz ve yanal profiller, arayüz/iç bölge hatası, depolanan enerji, spektrum,
+  belirsizlik kalibrasyonu ve şekiller (en kötü ve ortanca senaryo).
+- **Hızlanma:** Geant4 CPU süresi / ağın çıkarım süresi. Girdi tensörünün hazırlanması dahil
+  değildir ve Geant4 süresi %4-5 gürültü hedefine karşılık gelir; hedef değişirse oran da değişir.
+- **HVL/TVL** geniş demet içindir, dar demet ln2/mu değerinden büyük çıkması beklenir.
 
 ## Bilinmesi gerekenler
 
