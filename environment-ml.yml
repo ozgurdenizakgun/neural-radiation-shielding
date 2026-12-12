@@ -10,3 +10,4 @@ dependencies:
   - matplotlib-base
   - pytest
   - hypothesis
+  - streamlit

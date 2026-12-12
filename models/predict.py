@@ -5,7 +5,7 @@ ikisi birleştirilebilir. Belirsizlik, tahminlerin log10 doz uzayındaki standar
 """
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -28,26 +28,34 @@ class Surrogate:
             raise ValueError("en az bir checkpoint gerekli")
         self.device = device
         self.models = []
+        sizes = []
         for path in checkpoints:
             state = torch.load(path, map_location=device, weights_only=True)
             model = DoseUNet(**state["config"]).to(device)
             model.load_state_dict(state["model"])
             self.models.append(model.eval())
+            sizes.append(len(state.get("train_ids", [])))
+        self.n_training = min(sizes)  # en az veriyle eğitilen modelin örnek sayısı
 
-    @torch.inference_mode()
-    def predict(self, x: np.ndarray, cond: np.ndarray, samples: int = 0) -> Prediction:
+    def passes(self, x: np.ndarray, cond: np.ndarray, samples: int = 0) -> Iterator[dict]:
+        """Her model ve her dropout örneği için ağın ham çıktısı, cihaz üzerinde."""
         x_device = torch.as_tensor(x, dtype=torch.float32, device=self.device)
         cond_device = torch.as_tensor(cond, dtype=torch.float32, device=self.device)
-        doses, gammas, neutrons = [], [], []
         for model in self.models:
             for module in model.modules():
                 if isinstance(module, (nn.Dropout, nn.Dropout3d)):
                     module.train(samples > 0)
             for _ in range(max(samples, 1)):
-                out = model(x_device, cond_device)
-                doses.append(out["log_dose"][:, 0].cpu().numpy())
-                gammas.append(out["sqrt_gamma"].square().cpu().numpy())
-                neutrons.append(out["sqrt_neutron"].square().cpu().numpy())
+                with torch.inference_mode():
+                    out = model(x_device, cond_device)
+                yield out
+
+    def predict(self, x: np.ndarray, cond: np.ndarray, samples: int = 0) -> Prediction:
+        doses, gammas, neutrons = [], [], []
+        for out in self.passes(x, cond, samples):
+            doses.append(out["log_dose"][:, 0].cpu().numpy())
+            gammas.append(out["sqrt_gamma"].square().cpu().numpy())
+            neutrons.append(out["sqrt_neutron"].square().cpu().numpy())
         ddof = 1 if len(doses) > 1 else 0
         return Prediction(
             log_dose=np.mean(doses, axis=0),
