@@ -1,11 +1,37 @@
 """Doz haritası ve çıkış spektrumu için iki başlıklı 3B Residual U-Net."""
 from __future__ import annotations
 
+import math
+
 import torch
 from torch import nn
 
 GAMMA_BINS = 128
 NEUTRON_BINS = 132
+# Spektrum binleri logaritmiktir: log10(E / 1 MeV) sınırları
+GAMMA_RANGE = (-2.0, math.log10(20.0))
+NEUTRON_RANGE = (-10.0, math.log10(20.0))
+# data_pipeline/preprocess.py ile aynı olmalı (tests/test_model.py denetler)
+FLUENCE_CHANNEL, FLUENCE_LOW, FLUENCE_HIGH = 3, -8.0, -1.5
+PHANTOM_START = 32
+BEAM_AREA_CM2 = math.pi * 4.0**2
+
+
+def source_bin(log_energy: torch.Tensor, limits: tuple[float, float], bins: int) -> torch.Tensor:
+    """Kaynak enerjisinin düştüğü spektrum bini, [n]."""
+    low, high = limits
+    return ((log_energy - low) / (high - low) * bins).floor().long().clamp(0, bins - 1)
+
+
+def uncollided_transmission(x: torch.Tensor) -> torch.Tensor:
+    """Fantoma hiç etkileşmeden ulaşan birincil kesri (Beer-Lambert), [n].
+
+    Demetle tam örtülen dört merkez vokselden okunur.
+    """
+    middle = x.shape[-1] // 2
+    centre = slice(middle - 1, middle + 1)
+    scaled = x[:, FLUENCE_CHANNEL, PHANTOM_START, centre, centre].mean(dim=(1, 2))
+    return 10.0 ** (scaled * (FLUENCE_HIGH - FLUENCE_LOW) + FLUENCE_LOW) * BEAM_AREA_CM2
 
 
 def symmetrize_d4(x: torch.Tensor) -> torch.Tensor:
@@ -45,6 +71,11 @@ class DoseUNet(nn.Module):
     """X [n,4,72,16,16], cond [n,2] -> log10 doz [n,1,72,16,16] ve iki spektrum.
 
     Spektrum başlığı sqrt(sayım) tahmin eder: Poisson gürültüsünü binler arasında eşitler.
+    Kaynak parçacığının spektrumunda bilinen fizik ağa verilir, öğretilmez:
+      - saçılmamış tepe kaynak enerjisinin binindedir ve en az Beer-Lambert geçirgenliği kadardır,
+      - kaynak enerjisinin üstünde kaynak parçacığı yoktur.
+    Geri kalanı iki parçadır: sabit enerjilere bağlı olan (termal tepe, 511 keV) ve kaynak
+    enerjisine göre kayan (saçılma sürekliliği).
     Çıktı, eğitimden bağımsız olarak tam D4 simetriktir.
     """
 
@@ -76,11 +107,24 @@ class DoseUNet(nn.Module):
         bottleneck_depth = 72 // 2**levels
         self.spectrum_head = nn.Sequential(
             nn.Linear(widths[-1] * bottleneck_depth + c_cond, 256), nn.SiLU(),
-            nn.Dropout(dropout), nn.Linear(256, GAMMA_BINS + NEUTRON_BINS), nn.Softplus(),
+            nn.Dropout(dropout), nn.Linear(256, 2 * (GAMMA_BINS + NEUTRON_BINS)), nn.Softplus(),
         )  # fmt: skip
         # Spektrum binleri sıfıra yakındır. Softplus(0) = 0.69 ile başlamak, ilk adımlarda
-        # 260 binin toplam kaybının doz kaybını bastırmasına yol açar.
+        # yüzlerce binin toplam kaybının doz kaybını bastırmasına yol açar.
         nn.init.constant_(self.spectrum_head[-2].bias, -4.0)
+
+    @staticmethod
+    def source_spectrum(
+        fixed: torch.Tensor, relative: torch.Tensor, log_energy: torch.Tensor,
+        limits: tuple[float, float], peak: torch.Tensor,
+    ) -> torch.Tensor:  # fmt: skip
+        """Kaynakla aynı türden parçacıkların sqrt(sayım) spektrumu; relative[:, 0] kaynak bini."""
+        bins = fixed.shape[1]
+        below = source_bin(log_energy, limits, bins)[:, None] - torch.arange(
+            bins, device=fixed.device
+        )
+        scattered = fixed + relative.gather(1, below.clamp_min(0))
+        return scattered * (below >= 0) + peak[:, None] * (below == 0)
 
     def forward(self, x: torch.Tensor, cond: torch.Tensor) -> dict[str, torch.Tensor]:
         c = self.embed(cond)
@@ -97,8 +141,19 @@ class DoseUNet(nn.Module):
         for up, block, skip in zip(self.up, self.decoder, reversed(skips)):
             h = block(torch.cat([up(h), skip], dim=1), c)
         log_dose = symmetrize_d4(self.dose_head(h)) * self.dose_std + self.dose_mean
+
+        gamma, neutron, gamma_relative, neutron_relative = spectrum.split(
+            [GAMMA_BINS, NEUTRON_BINS, GAMMA_BINS, NEUTRON_BINS], dim=1
+        )
+        is_neutron, log_energy = cond[:, :1] > 0.5, cond[:, 1]
+        peak = uncollided_transmission(x).sqrt()
+        gamma_source = self.source_spectrum(gamma, gamma_relative, log_energy, GAMMA_RANGE, peak)
+        neutron_source = self.source_spectrum(
+            neutron, neutron_relative, log_energy, NEUTRON_RANGE, peak
+        )
+        # Öteki tür ikincildir (ör. yakalama gaması): kaynak enerjisini aşabilir, tepesi yoktur.
         return {
             "log_dose": log_dose,
-            "sqrt_gamma": spectrum[:, :GAMMA_BINS],
-            "sqrt_neutron": spectrum[:, GAMMA_BINS:],
+            "sqrt_gamma": torch.where(is_neutron, gamma, gamma_source),
+            "sqrt_neutron": torch.where(is_neutron, neutron_source, neutron),
         }

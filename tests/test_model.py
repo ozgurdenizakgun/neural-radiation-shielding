@@ -1,6 +1,9 @@
 import numpy as np
 import torch
 from losses import LossWeights, deposited_energy, total_loss
+import common
+import preprocess
+import unet3d
 from unet3d import DoseUNet, symmetrize_d4
 
 SHIELD_END = 32
@@ -62,3 +65,31 @@ def test_dose_to_energy_conversion():
     mask[0, 0, 0] = True
     energy = deposited_energy(one, one, mask, SHIELD_END)
     np.testing.assert_allclose(energy[0].tolist(), [6.2415e12, 0.0], rtol=1e-4)
+
+
+def test_spectrum_constants_match_the_pipeline():
+    name, low, high = preprocess.CHANNELS[unet3d.FLUENCE_CHANNEL]
+    assert name == "log10_uncollided_fluence_per_cm2"
+    assert (low, high) == (unet3d.FLUENCE_LOW, unet3d.FLUENCE_HIGH)
+    assert unet3d.PHANTOM_START == preprocess.SHIELD_END
+    np.testing.assert_allclose(
+        unet3d.BEAM_AREA_CM2, np.pi * (common.BEAM_RADIUS_MM / 10) ** 2, rtol=1e-12
+    )
+
+
+def test_source_spectrum_has_its_peak_at_the_source_energy_and_nothing_above():
+    batch = make_batch()
+    batch["X"][:, unet3d.FLUENCE_CHANNEL] = (np.log10(0.5 / unet3d.BEAM_AREA_CM2) + 8.0) / 6.5
+    out = DoseUNet(base=8).eval()(batch["X"], batch["cond"])
+    for row, key, limits, bins in (
+        (0, "sqrt_gamma", unet3d.GAMMA_RANGE, unet3d.GAMMA_BINS),
+        (1, "sqrt_neutron", unet3d.NEUTRON_RANGE, unet3d.NEUTRON_BINS),
+    ):
+        counts = out[key][row].detach().square().numpy()
+        edges = np.linspace(*limits, bins + 1)
+        source = np.searchsorted(edges, batch["cond"][row, 1].item()) - 1
+        assert counts.argmax() == source
+        assert counts[source] >= 0.5 * (1 - 1e-5)
+        assert (counts[source + 1 :] == 0).all() and (counts[:source] > 0).all()
+    # Nötron kaynağında ikincil gama kaynak enerjisiyle sınırlanmaz.
+    assert (out["sqrt_gamma"][1] > 0).all()

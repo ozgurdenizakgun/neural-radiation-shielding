@@ -9,8 +9,9 @@ acceptable for checking a design and too slow for searching through thousands. T
 the whole path: a custom Geant4 application, an automated data campaign, a physics-informed network,
 validation against Monte Carlo, an optimizer and an interactive demo.
 
-> **Status.** The code is complete. The 600-scenario Geant4 campaign is running and the network has
-> **not been trained on the full dataset yet**, so every performance figure below is marked `[TBD]`.
+> **Status.** The 600-scenario Geant4 campaign is complete and the network has been trained on its 480
+> training scenarios. The model is still being developed on the validation split. The test split has
+> **not been evaluated yet**, so every performance figure below is marked `[TBD]`.
 
 ```mermaid
 flowchart LR
@@ -73,7 +74,9 @@ in log10 dose. `evaluate.py` measures its calibration. Dropout does not reliably
 out-of-distribution input, so the optimizer also enforces the training domain as a hard constraint.
 
 **Network.** 3.9 M parameters, squeeze-and-excitation in every residual block, and FiLM conditioning
-on particle type and energy. The spectrum head branches off the bottleneck.
+on particle type and energy. The spectrum head branches off the bottleneck. Two facts are
+built into the source-particle spectrum instead of being learned: nothing lies above the source
+energy, and the bin containing it holds at least the Beer-Lambert uncollided transmission.
 
 ## Results
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """DoseUNet eğitimi -> runs/<ad>/{best.pt,history.json}
 
-En iyi ağırlıklar yalnızca doğrulama (val) kaybına göre seçilir; test bölümü eğitimde okunmaz.
+En iyi ağırlıklar yalnızca doğrulama (val) kaybının doz terimlerine göre seçilir (spektrum
+terimi hariç: modelin asıl işi dozdur). Test bölümü eğitimde okunmaz.
 
 --smoke-test: dosyadaki en çok 5 örnekle iki optimizasyon adımı atıp durur. Yalnızca hattın
 baştan sona çalıştığını gösterir; bölüm ayrımı yapmaz ve runs/smoke'taki modelin hiçbir değeri yoktur.
@@ -113,8 +114,9 @@ def main() -> None:
         if not math.isfinite(record["train"]["total"] + record["val"]["total"]):
             raise SystemExit(f"{epoch}. adımda kayıp sonsuz/NaN oldu; --lr değerini düşürün.")
         history.append(record)
-        if record["val"]["total"] < best:
-            best = record["val"]["total"]
+        score = record["val"]["total"] - LossWeights().spectrum * record["val"]["spectrum"]
+        if score < best:
+            best = score
             torch.save({"model": model.state_dict(), "config": model.config, "epoch": epoch,
                         "train_ids": train.ids}, directory / "best.pt")  # fmt: skip
         if epoch == 1 or epoch % 10 == 0 or epoch == args.epochs:
