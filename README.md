@@ -12,6 +12,8 @@ validation against Monte Carlo, an optimizer and an interactive demo.
 > **Status.** The 600-scenario Geant4 campaign is complete and the network has been trained on its 480
 > training scenarios. The model is still being developed on the validation split. The test split has
 > **not been evaluated yet**, so every performance figure below is marked `[TBD]`.
+> Validation errors were largest for thick neutron shields, so 200 such scenarios are being added to
+> the training split. The validation and test splits are unchanged.
 
 ```mermaid
 flowchart LR
@@ -177,6 +179,7 @@ micromamba install -n shieldnn -c conda-forge streamlit
 ```bash
 micromamba activate shieldml
 python data_pipeline/generate_scenarios.py    # 400 photon + 200 neutron shields
+python data_pipeline/generate_scenarios.py --extend  # + 200 thick neutron shields, training split only
 python data_pipeline/run_scenarios.py         # hours; rerun the same command to resume
 python data_pipeline/preprocess.py            # data/dataset.h5
 ```

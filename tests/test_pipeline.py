@@ -93,3 +93,20 @@ def test_interrupted_campaign_stays_balanced():
     assert sorted(s["id"] for s in order) == sorted(s["id"] for s in scenarios)
     for cut in (30, 150, 450):
         assert abs(sum(s["particle"] == "neutron" for s in order[:cut]) - cut / 3) <= 1
+
+
+def test_extension_keeps_existing_scenarios_and_only_adds_training_data(xsec):
+    rows = np.random.default_rng(0).random((4, gs.N_DIMENSIONS))
+    old = [
+        gs.build_scenario(u, "neutron", xsec)
+        | {"id": f"n{i:04d}", "split": split, "seed": gs.scenario_seed("neutron", i)}
+        for i, (u, split) in enumerate(zip(rows, ("train", "val", "test", "train")))
+    ]
+    new = gs.extend({"lhs_seed": 1, "scenarios": old}, xsec)["scenarios"]
+    added = new[len(old) :]
+    assert new[: len(old)] == old
+    assert len(added) == sum(count for count, _ in gs.NEUTRON_EXTENSION)
+    assert {(s["particle"], s["split"]) for s in added} == {("neutron", "train")}
+    assert len({s["id"] for s in new}) == len({s["seed"] for s in new}) == len(new)
+    slices = [common.scenario_slices(s) for s in added]
+    assert min(slices) >= gs.EXTENSION_MIN_SLICES and max(slices) <= common.MAX_SHIELD_SLICES
