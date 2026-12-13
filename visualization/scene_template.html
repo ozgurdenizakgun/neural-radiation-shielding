@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shielding surrogate: 3D dose scene</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f3f4f6; --surface: #ffffff; --viewport: #e9edf2;
+  --ink: #191919; --muted: #5f6368; --line: #d5d9de; --grid: #e7e7e7;
+  --model: #257de0; --mc: #191919; --band: #d9d9d9; --accent: #b3261e;
+  --edge: #3a4149; --ghost: #8a94a0; --beam: #e0a100;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #101214; --surface: #191919; --viewport: #15191e;
+    --ink: #efefef; --muted: #a0a4a8; --line: #33383e; --grid: #2b2e32;
+    --model: #338ced; --mc: #efefef; --band: #3c4046; --accent: #ff8a80;
+    --edge: #c4ccd5; --ghost: #66717d; --beam: #f2c14e;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 12px 16px;
+  background: var(--surface); border-bottom: 1px solid var(--line); }
+h1 { font-size: 16px; font-weight: 600; margin: 0; flex: 1 1 240px; }
+h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+select, button { font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; min-height: 32px; }
+select { max-width: 100%; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+:is(button, select, input, summary, canvas):focus-visible { outline: 2px solid var(--model); outline-offset: 2px; }
+.group { display: inline-flex; }
+.group button { border-radius: 0; margin-left: -1px; }
+.group button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.group button:last-child { border-radius: 0 6px 6px 0; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 12px; padding: 12px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+#stage { position: relative; height: min(62vh, 620px); min-height: 340px; overflow: hidden;
+  background: var(--viewport); border: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+#view { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+#labels svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#labels span { position: absolute; transform: translate(-50%, -100%); white-space: nowrap;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; font-size: 12px; }
+#views { position: absolute; left: 10px; top: 10px; }
+#scale { position: absolute; right: 10px; bottom: 10px; width: 220px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; }
+#scale canvas { width: 100%; height: 10px; display: block; border-radius: 2px; }
+#scale div { display: flex; justify-content: space-between; color: var(--muted); }
+#fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+[hidden] { display: none !important; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 20px;
+  border-radius: 0 0 8px 8px; border-top: 0; }
+.controls label { display: block; color: var(--muted); }
+.controls output { color: var(--ink); font-variant-numeric: tabular-nums; float: right; }
+input[type=range] { width: 100%; accent-color: var(--model); margin: 4px 0 0; }
+aside { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 0; }
+.facts dt { color: var(--muted); font-size: 12px; }
+.facts dd { margin: 0; font-size: 17px; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px; }
+td, th { padding: 3px 6px 3px 0; border-bottom: 1px solid var(--grid); }
+td.n, th.n { text-align: right; }
+.chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--ghost);
+  margin-right: 6px; vertical-align: -1px; }
+.chart { width: 100%; display: block; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.key { color: var(--muted); font-size: 12px; margin: 2px 0 0; }
+.key i { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--model); vertical-align: 3px; margin: 0 4px 0 10px; }
+.key b { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--mc); margin: 0 4px 0 0; }
+.scroll { max-height: 260px; overflow: auto; margin-top: 8px; }
+summary { cursor: pointer; }
+footer { padding: 0 16px 20px; color: var(--muted); max-width: 90ch; }
+@media (max-width: 960px) { main { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-t="title"></h1>
+  <label><span data-t="scenario"></span> <select id="scenario"></select></label>
+  <div class="group" id="language" role="group" aria-label="Language">
+    <button data-lang="en">EN</button><button data-lang="tr">TR</button>
+  </div>
+</header>
+<main>
+  <section>
+    <div id="stage">
+      <canvas id="view" tabindex="0"></canvas>
+      <div id="labels"></div>
+      <div id="views" class="group" role="group">
+        <button data-view="iso" data-t="iso"></button><button data-view="side" data-t="side"></button><button data-view="front" data-t="front"></button>
+      </div>
+      <div id="scale"><span id="scaleTitle"></span><canvas width="256" height="1"></canvas><div><span id="scaleLow"></span><span id="scaleHigh"></span></div></div>
+      <div id="fallback" hidden data-t="fallback"></div>
+    </div>
+    <div class="panel controls">
+      <div>
+        <label data-t="quantity"></label>
+        <div class="group" id="quantity" role="group">
+          <button data-q="mc">Geant4</button><button data-q="net">U-Net</button><button data-q="diff" data-t="difference"></button>
+        </div>
+      </div>
+      <div><label for="depth"><span data-t="depth"></span><output id="depthOut"></output></label><input type="range" id="depth" min="0" step="1"></div>
+      <div><label for="cut"><span data-t="cut"></span><output id="cutOut"></output></label><input type="range" id="cut" min="-7" max="8" step="1" value="0"></div>
+      <div><label for="explode"><span data-t="explode"></span><output id="explodeOut"></output></label><input type="range" id="explode" min="0" max="4" step="0.25" value="0"></div>
+    </div>
+  </section>
+  <aside>
+    <section class="panel">
+      <h2 data-t="design"></h2>
+      <table><thead><tr><th data-t="material"></th><th class="n">cm</th><th class="n">g/cm³</th></tr></thead><tbody id="layers"></tbody></table>
+      <dl class="facts" id="facts" style="margin-top:12px"></dl>
+    </section>
+    <section class="panel">
+      <h2 data-t="depthChart"></h2>
+      <svg id="depthChart" class="chart" viewBox="0 0 376 210" role="img"></svg>
+      <p class="key"><b></b>Geant4 ±1σ <i></i>U-Net</p>
+      <p class="key" id="depthRead" aria-live="polite"></p>
+    </section>
+    <section class="panel">
+      <h2 id="lateralTitle"></h2>
+      <svg id="lateralChart" class="chart" viewBox="0 0 376 160" role="img"></svg>
+      <details><summary data-t="table"></summary><div class="scroll"><table><thead><tr><th class="n">cm</th><th class="n">Geant4 [Gy]</th><th class="n">±1σ %</th><th class="n">U-Net [Gy]</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+    </section>
+  </aside>
+</main>
+<footer id="note"></footer>
+<script>
+"use strict";
+const DATA = /*SCENE_DATA*/null;
+
+const TEXT = {
+  en: { title: "Layered radiation shield: 3D dose scene", scenario: "Scenario", iso: "Isometric", side: "Side", front: "Front",
+    quantity: "Dose shown", difference: "Difference", depth: "Depth slice", cut: "Section plane", explode: "Exploded view",
+    design: "Shield design", material: "Material (beam order)", depthChart: "Dose on the central axis", table: "Values as a table",
+    lateral: "Lateral profile at ", phantom: "Water phantom", beam: "Beam", gamma: "photon", neutron: "neutron",
+    worst: "worst", q25: "lower quartile", median: "median", q75: "upper quartile", best: "best", optimized: "optimizer result",
+    source: "Source", pass: "Gamma pass rate, 3% / 5 mm", total: "Shield thickness", cpu: "Geant4 CPU time",
+    doseUnit: "Dose [Gy / primary]", diffUnit: "U-Net / Geant4 − 1", gap: "gap", ratio: "U-Net / Geant4",
+    fallback: "This browser does not support WebGL2, so the 3D view is unavailable. The charts still work.",
+    note: (d) => `Geant4 is the reference; the U-Net result is the mean of ${d.models} model${d.models > 1 ? "s" : ""} with MC Dropout. Scenarios come from the ${d.split} split and are ranked by gamma pass rate, so the worst one is included on purpose. Voxels are 10 × 10 × 5 mm. Drag to rotate, scroll to zoom, click the depth chart to move the slice. Colours saturate at ±30% in the difference view, and much of its voxel-to-voxel speckle is Geant4 noise.`,
+    G4_Pb: "Lead", G4_W: "Tungsten", G4_CONCRETE: "Concrete", G4_POLYETHYLENE: "Polyethylene", PE_B4C_5: "PE + 5% B₄C", PE_B4C_20: "PE + 20% B₄C", G4_AIR: "Air" },
+  tr: { title: "Katmanlı radyasyon zırhı: 3B doz sahnesi", scenario: "Senaryo", iso: "İzometrik", side: "Yan", front: "Ön",
+    quantity: "Gösterilen doz", difference: "Fark", depth: "Derinlik kesiti", cut: "Kesit düzlemi", explode: "Katmanları ayır",
+    design: "Zırh tasarımı", material: "Malzeme (demet sırasıyla)", depthChart: "Merkez eksende doz", table: "Değerler tablo olarak",
+    lateral: "Yanal profil, derinlik ", phantom: "Su fantomu", beam: "Demet", gamma: "gama", neutron: "nötron",
+    worst: "en kötü", q25: "alt çeyrek", median: "ortanca", q75: "üst çeyrek", best: "en iyi", optimized: "optimizasyon sonucu",
+    source: "Kaynak", pass: "Gamma geçme oranı, %3 / 5 mm", total: "Zırh kalınlığı", cpu: "Geant4 işlemci süresi",
+    doseUnit: "Doz [Gy / birincil]", diffUnit: "U-Net / Geant4 − 1", gap: "aralık", ratio: "U-Net / Geant4",
+    fallback: "Bu tarayıcı WebGL2 desteklemediği için 3B görünüm açılamıyor. Grafikler yine de çalışır.",
+    note: (d) => `Referans Geant4'tür; U-Net sonucu ${d.models} modelin MC Dropout ile ortalamasıdır. Senaryolar ${d.split} bölümündendir ve gamma geçme oranına göre sıralanmıştır; en kötüsü bilerek gösterilir. Vokseller 10 × 10 × 5 mm'dir. Döndürmek için sürükleyin, yakınlaştırmak için tekerleği kullanın, kesiti taşımak için derinlik grafiğine tıklayın. Fark görünümünde renkler ±%30'da doyar; vokselden voksele değişen benekler büyük ölçüde Geant4 gürültüsüdür.`,
+    G4_Pb: "Kurşun", G4_W: "Tungsten", G4_CONCRETE: "Beton", G4_POLYETHYLENE: "Polietilen", PE_B4C_5: "PE + %5 B₄C", PE_B4C_20: "PE + %20 B₄C", G4_AIR: "Hava" },
+};
+const COLORS = { G4_Pb: "#66727f", G4_W: "#3d4450", G4_CONCRETE: "#b5aea0", G4_POLYETHYLENE: "#f0e6c8",
+  PE_B4C_5: "#dda65a", PE_B4C_20: "#b8683a", G4_AIR: "#dfe6ee", phantom: "#a9cbe8" };
+const BLUES = ["#cce3fd", "#519ced", "#1757ac", "#0e2c5a"];
+const DIVERGING = ["#1757ac", "#efefef", "#b3261e"];
+const $ = (id) => document.getElementById(id);
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const H = DATA.half;
+
+const state = { lang: "en", index: 0, quantity: "mc", depth: 0, cut: 0, explode: 0, yaw: -0.62, pitch: 0.42, zoom: 1 };
+const t = (key) => TEXT[state.lang][key];
+const percent = (value, digits = 0) => {
+  const number = (100 * value).toLocaleString(state.lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  if (state.lang === "en") return number + "%";
+  return value < 0 ? number[0] + "%" + number.slice(1) : "%" + number;
+};
+const fixed = (value, digits) => value.toLocaleString(state.lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+// --- Veri: [z][|y|][|x|] çeyrek hacimler; 0 kodu "skor yok" demektir ---
+function words(text) {
+  const bytes = Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+  const view = new DataView(bytes.buffer);
+  return Array.from({ length: bytes.length / 2 }, (_, i) => view.getUint16(2 * i, true));
+}
+const decoded = new Map();
+function volumes(index) {
+  if (!decoded.has(index)) {
+    const s = DATA.scenarios[index];
+    const dose = (text) => words(text).map((c) => (c ? 10 ** (DATA.logFloor + c * DATA.logStep) : 0));
+    const error = (text) => words(text).map((c) => c / 1e4);
+    const v = { mc: dose(s.mc), net: dose(s.net), mcErr: error(s.mcErr), netErr: error(s.netErr) };
+    v.diff = v.net.map((d, i) => (v.mc[i] > 0 ? d / v.mc[i] - 1 : NaN));
+    // Ölçeğin alt ucu en düşük %2'lik dilimdir; birkaç gürültülü voksel bütün kontrastı yutmasın.
+    const positive = v.mc.filter((d) => d > 0).sort((a, b) => a - b);
+    v.high = Math.log10(positive[positive.length - 1]);
+    v.low = Math.max(Math.log10(positive[Math.floor(0.02 * positive.length)]), v.high - 5);
+    decoded.set(index, v);
+  }
+  return decoded.get(index);
+}
+const at = (array, z, y, x) => array[(z * H + y) * H + x];
+
+function parts() {
+  const s = DATA.scenarios[state.index];
+  const list = [];
+  let z = 0;
+  for (const layer of s.layers) {
+    list.push({ key: layer.material, from: z, to: z + layer.cm, color: COLORS[layer.material] });
+    z += layer.cm;
+  }
+  list.push({ key: "phantom", from: z, to: s.slices * DATA.dz, color: COLORS.phantom });
+  return list.map((p, i) => ({ ...p, shift: i * state.explode }));
+}
+
+// --- WebGL2 ---
+const canvas = $("view");
+const gl = canvas.getContext("webgl2", { antialias: true });
+const VERTEX = `#version 300 es
+in vec3 position; in vec3 normal; in vec3 local; in vec4 color; in float mode;
+uniform mat4 matrix; out vec3 vNormal; out vec3 vLocal; out vec4 vColor; flat out float vMode;
+void main() { gl_Position = matrix * vec4(position, 1.0); vNormal = normal; vLocal = local; vColor = color; vMode = mode; }`;
+const FRAGMENT = `#version 300 es
+precision highp float; precision highp sampler3D;
+in vec3 vNormal; in vec3 vLocal; in vec4 vColor; flat in float vMode;
+uniform sampler3D volume; uniform sampler2D ramp; uniform vec3 size; uniform vec3 light; uniform vec4 missing;
+out vec4 result;
+void main() {
+  if (vMode > 0.5) {
+    vec2 value = texture(volume, vec3(abs(vLocal.z), abs(vLocal.y), vLocal.x) / size).rg;
+    result = value.g < 0.5 ? missing : vec4(texture(ramp, vec2(value.r * 255.0 / 256.0 + 0.5 / 256.0, 0.5)).rgb, 1.0);
+  } else {
+    float shade = dot(vNormal, vNormal) < 0.5 ? 1.0 : 0.72 + 0.28 * max(dot(normalize(vNormal), light), 0.0);
+    result = vec4(vColor.rgb * shade, vColor.a);
+  }
+}`;
+let program, buffer, volumeTexture, rampTexture;
+const STRIDE = 14;
+function setup() {
+  const compile = (type, source) => {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    return shader;
+  };
+  program = gl.createProgram();
+  gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
+  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  let offset = 0;
+  for (const [name, count] of [["position", 3], ["normal", 3], ["local", 3], ["color", 4], ["mode", 1]]) {
+    const location = gl.getAttribLocation(program, name);
+    gl.enableVertexAttribArray(location);
+    gl.vertexAttribPointer(location, count, gl.FLOAT, false, 4 * STRIDE, 4 * offset);
+    offset += count;
+  }
+  const texture = (target, unit) => {
+    const object = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(target, object);
+    for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(target, name, gl.NEAREST);
+    for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(target, name, gl.CLAMP_TO_EDGE);
+    if (target === gl.TEXTURE_3D) gl.texParameteri(target, gl.TEXTURE_WRAP_R, gl.CLAMP_TO_EDGE);
+    return object;
+  };
+  volumeTexture = texture(gl.TEXTURE_3D, 0);
+  rampTexture = texture(gl.TEXTURE_2D, 1);
+  gl.uniform1i(gl.getUniformLocation(program, "volume"), 0);
+  gl.uniform1i(gl.getUniformLocation(program, "ramp"), 1);
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.POLYGON_OFFSET_FILL);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+}
+
+function rampBytes(stops) {
+  const colors = stops.map(rgb);
+  const bytes = new Uint8Array(256 * 4);
+  for (let i = 0; i < 256; i++) {
+    const p = (i / 255) * (colors.length - 1), k = Math.min(Math.floor(p), colors.length - 2);
+    for (let c = 0; c < 3; c++) bytes[4 * i + c] = 255 * (colors[k][c] + (p - k) * (colors[k + 1][c] - colors[k][c]));
+    bytes[4 * i + 3] = 255;
+  }
+  return bytes;
+}
+function uploadVolume() {
+  const v = volumes(state.index), slices = DATA.scenarios[state.index].slices;
+  const difference = state.quantity === "diff";
+  const bytes = new Uint8Array(v.mc.length * 2);
+  v[state.quantity].forEach((d, i) => {
+    const valid = difference ? Number.isFinite(d) : d > 0;
+    const scaled = difference ? (d + 0.3) / 0.6 : (Math.log10(d) - v.low) / (v.high - v.low);
+    bytes[2 * i] = valid ? Math.round(255 * Math.min(Math.max(scaled, 0), 1)) : 0;
+    bytes[2 * i + 1] = valid ? 255 : 0;
+  });
+  const ramp = rampBytes(difference ? DIVERGING : BLUES);
+  const context = document.querySelector("#scale canvas").getContext("2d");
+  context.putImageData(new ImageData(new Uint8ClampedArray(ramp), 256, 1), 0, 0);
+  if (!gl) return;
+  gl.activeTexture(gl.TEXTURE0);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.texImage3D(gl.TEXTURE_3D, 0, gl.RG8, H, H, slices, 0, gl.RG, gl.UNSIGNED_BYTE, bytes);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, ramp);
+}
+
+// Dünya ekseni: x demet yönü (cm), y yukarı, z bakana doğru
+const INSET = 1e-3;
+function build() {
+  const solid = [], lines = [], glass = [];
+  const push = (out, p, n, l, c, a, mode) => out.push(...p, ...n, ...l, ...c, a, mode);
+  const quad = (out, corners, normal, inner, color, alpha, mode) => {
+    for (const i of [0, 1, 2, 0, 2, 3]) push(out, corners[i], normal, inner[i], color, alpha, mode);
+  };
+  const line = (a, b, color) => { for (const p of [a, b]) push(lines, p, [0, 0, 0], [0, 0, 0], color, 1, 0); };
+  const boxEdges = (x0, x1, z1, color, z0 = -H) => {
+    for (const y of [-H, H]) for (const z of [z0, z1]) line([x0, y, z], [x1, y, z], color);
+    for (const x of [x0, x1]) {
+      for (const z of [z0, z1]) line([x, -H, z], [x, H, z], color);
+      for (const y of [-H, H]) line([x, y, z0], [x, y, z1], color);
+    }
+  };
+  const edge = rgb(css("--edge")), ghost = rgb(css("--ghost")), accent = rgb(css("--accent")), beam = rgb(css("--beam"));
+  const c = state.cut, list = parts();
+  const sliceCenter = (state.depth + 0.5) * DATA.dz;
+  let sliceX = 0;
+  for (const p of list) {
+    const x0 = p.from + p.shift, x1 = p.to + p.shift, color = rgb(p.color);
+    const face = (corners, normal, mode) => {
+      // Doz, yüzeyin hemen içindeki vokselden okunur.
+      const inner = corners.map(([x, y, z]) => [
+        Math.min(Math.max(x - p.shift, p.from + INSET), p.to - INSET),
+        Math.min(Math.max(y, -H + INSET), H - INSET),
+        Math.min(Math.max(z, -H + INSET), c - INSET)]);
+      quad(solid, corners, normal, inner, color, 1, mode);
+    };
+    face([[x0, -H, -H], [x0, H, -H], [x0, H, c], [x0, -H, c]], [-1, 0, 0], 0);
+    face([[x1, -H, -H], [x1, H, -H], [x1, H, c], [x1, -H, c]], [1, 0, 0], 0);
+    face([[x0, H, -H], [x1, H, -H], [x1, H, c], [x0, H, c]], [0, 1, 0], 0);
+    face([[x0, -H, -H], [x1, -H, -H], [x1, -H, c], [x0, -H, c]], [0, -1, 0], 0);
+    face([[x0, -H, -H], [x1, -H, -H], [x1, H, -H], [x0, H, -H]], [0, 0, -1], 0);
+    // Kesit yüzü dozu gösterir. Kesit kapalıyken (c = H) dış yüz malzeme rengindedir.
+    face([[x0, -H, c], [x1, -H, c], [x1, H, c], [x0, H, c]], [0, 0, 1], c < H ? 1 : 0);
+    boxEdges(x0, x1, c, edge);
+    if (c < H) boxEdges(x0, x1, H, ghost, c);
+    if (sliceCenter > p.from && sliceCenter < p.to) sliceX = sliceCenter + p.shift;
+  }
+  // Derinlik kesiti: kaldırılan yarıda tam düzlem, gövdede yalnızca çerçeve
+  if (c < H) {
+    const corners = [[sliceX, -H, c], [sliceX, H, c], [sliceX, H, H], [sliceX, -H, H]];
+    const inner = corners.map(([, y, z]) => [sliceCenter, Math.min(Math.max(y, -H + INSET), H - INSET), Math.min(Math.max(z, c + INSET), H - INSET)]);
+    quad(solid, corners, [1, 0, 0], inner, [1, 1, 1], 1, 1);
+  }
+  const frame = [[sliceX, -H, -H], [sliceX, H, -H], [sliceX, H, H], [sliceX, -H, H]].map(([x, y, z]) => [x, y * 1.004, z * 1.004]);
+  frame.forEach((p, i) => line(p, frame[(i + 1) % 4], accent));
+  // Demet: gerçek yarıçapında, zırhın önünde
+  const R = DATA.beamRadius, start = -10, end = -0.05, N = 40;
+  const ring = (i, x) => { const a = (2 * Math.PI * i) / N; return [x, R * Math.cos(a), R * Math.sin(a)]; };
+  for (let i = 0; i < N; i++) {
+    const n = ring(i + 0.5, 0);
+    quad(glass, [ring(i, start), ring(i + 1, start), ring(i + 1, end), ring(i, end)], n, [n, n, n, n], beam, 0.22, 0);
+    line(ring(i, start), ring(i + 1, start), beam);
+  }
+  for (const [y, z] of [[0, 0], [2.4, 0], [-2.4, 0], [0, 2.4], [0, -2.4]]) {
+    line([start, y, z], [end, y, z], beam);
+    for (const s of [-0.5, 0.5]) { line([end, y, z], [end - 1.2, y + s, z], beam); line([end, y, z], [end - 1.2, y, z + s], beam); }
+  }
+  return { solid, lines, glass, list };
+}
+
+const multiply = (a, b) => { // sütun öncelikli 4x4
+  const out = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) out[4 * c + r] += a[4 * k + r] * b[4 * c + k];
+  return out;
+};
+const sceneLength = () => DATA.scenarios[state.index].slices * DATA.dz + DATA.scenarios[state.index].layers.length * state.explode;
+function camera(width, height) {
+  const center = (sceneLength() - 10) / 2, reach = (sceneLength() + 10) / 2;
+  const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw), cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+  // Gövde her açıda kadraja sığsın diye yarı genişlik ve yükseklik dönmüş kutudan hesaplanır.
+  const halfWidth = reach * Math.abs(cy) + H * Math.abs(sy);
+  const halfHeight = reach * Math.abs(sy * sp) + H * Math.abs(cp) + H * Math.abs(cy * sp);
+  const aspect = width / height, fov = Math.tan(0.28);
+  const distance = (Math.max((halfHeight * 1.3) / fov, (halfWidth * 1.12) / (fov * aspect)) + reach * 0.55) / state.zoom;
+  const near = Math.max(distance - 80, 1), far = distance + 120;
+  const projection = new Float32Array([1 / (fov * aspect), 0, 0, 0, 0, 1 / fov, 0, 0, 0, 0, -(far + near) / (far - near), -1, 0, 0, (-2 * far * near) / (far - near), 0]);
+  const rotation = new Float32Array([cy, sy * sp, -sy * cp, 0, 0, cp, sp, 0, sy, -cy * sp, cy * cp, 0, 0, 0, -distance, 1]);
+  const shift = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -center, 0, 0, 1]);
+  const light = [0.35 * cy + 0.7 * sy * -1, 0.75, 0.6]; // yaklaşık olarak bakış yönünden
+  return { matrix: multiply(projection, multiply(rotation, shift)), light };
+}
+
+let pending = false;
+const draw = () => { if (!pending) { pending = true; requestAnimationFrame(render); } };
+function render() {
+  pending = false;
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  if (!width || !height) return;
+  const { matrix, light } = camera(width, height);
+  const geometry = build();
+  if (gl) {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(...rgb(css("--viewport")), 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const uniform = (name) => gl.getUniformLocation(program, name);
+    gl.uniformMatrix4fv(uniform("matrix"), false, matrix);
+    const norm = Math.hypot(...light);
+    gl.uniform3f(uniform("light"), ...light.map((v) => v / norm));
+    gl.uniform3f(uniform("size"), H * DATA.dxy, H * DATA.dxy, DATA.scenarios[state.index].slices * DATA.dz);
+    gl.uniform4f(uniform("missing"), 0.6, 0.6, 0.6, 1);
+    const pass = (values, kind) => {
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(values), gl.DYNAMIC_DRAW);
+      gl.drawArrays(kind, 0, values.length / STRIDE);
+    };
+    gl.polygonOffset(1, 1);
+    pass(geometry.solid, gl.TRIANGLES);
+    pass(geometry.lines, gl.LINES);
+    gl.enable(gl.BLEND);
+    gl.depthMask(false);
+    pass(geometry.glass, gl.TRIANGLES);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+  }
+  placeLabels(geometry.list, matrix, width, height);
+}
+
+function placeLabels(list, matrix, width, height) {
+  const project = (x, y, z) => {
+    const w = matrix[3] * x + matrix[7] * y + matrix[11] * z + matrix[15];
+    return [((matrix[0] * x + matrix[4] * y + matrix[8] * z + matrix[12]) / w + 1) * width / 2,
+            (1 - (matrix[1] * x + matrix[5] * y + matrix[9] * z + matrix[13]) / w) * height / 2];
+  };
+  const items = list.map((p) => ({
+    text: `${t(p.key)} ${fixed(p.to - p.from, 1)} cm`, anchor: project((p.from + p.to) / 2 + p.shift, H, -H) }));
+  items.push({ text: t("beam"), anchor: project(-7, DATA.beamRadius, 0) });
+  const box = $("labels");
+  box.replaceChildren();
+  if (!gl) return;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  box.append(svg);
+  const placed = [];
+  items.sort((a, b) => a.anchor[0] - b.anchor[0]);
+  for (const item of items) {
+    const label = document.createElement("span");
+    label.textContent = item.text;
+    box.append(label);
+    const w = label.offsetWidth, h = label.offsetHeight;
+    const x = Math.min(Math.max(item.anchor[0], w / 2 + 4), width - w / 2 - 4);
+    let y = Math.max(item.anchor[1] - 14, h + 46);
+    // Üst üste binen etiket bir satır yukarı, yer kalmadıysa aşağı kayar.
+    const clash = (yy) => placed.some((q) => Math.abs(q.x - x) < (q.w + w) / 2 + 4 && Math.abs(q.y - yy) < h + 3);
+    let up = y;
+    while (clash(up) && up > h + 46) up -= h + 3;
+    if (clash(up)) { up = y; while (clash(up)) up += h + 3; }
+    y = up;
+    placed.push({ x, y, w });
+    label.style.left = x + "px";
+    label.style.top = y + "px";
+    const leader = document.createElementNS(svg.namespaceURI, "line");
+    for (const [k, v] of Object.entries({ x1: x, y1: y, x2: item.anchor[0], y2: item.anchor[1], stroke: css("--edge"), "stroke-width": 1 })) leader.setAttribute(k, v);
+    svg.append(leader);
+  }
+}
+
+// --- Grafikler ---
+const svgNode = (parent, name, attributes, text) => {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+};
+const SUPER = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+const power = (e) => "10" + [...String(e)].map((c) => SUPER[c]).join("");
+const scientific = (value) => {
+  if (!(value > 0)) return "–";
+  let e = Math.floor(Math.log10(value)), m = value / 10 ** e;
+  if (m >= 9.995) { m = 1; e += 1; }
+  return `${fixed(m, 2)}·${power(e)}`;
+};
+const DEPTH = { left: 42, right: 368, top: 10, bottom: 178 };
+const path = (points) => points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+
+function depthChart() {
+  const s = DATA.scenarios[state.index], v = volumes(state.index), svg = $("depthChart"), { left, right, top, bottom } = DEPTH;
+  svg.replaceChildren();
+  svg.setAttribute("aria-label", t("depthChart"));
+  const length = s.slices * DATA.dz;
+  const axis = (a) => Array.from({ length: s.slices }, (_, z) => at(a, z, 0, 0));
+  const mc = axis(v.mc), net = axis(v.net), err = axis(v.mcErr);
+  const all = [...mc, ...net].filter((d) => d > 0).map(Math.log10);
+  let low = Math.floor(Math.min(...all) * 2) / 2, high = Math.ceil(Math.max(...all) * 2) / 2;
+  if (high - low < 1) low = high - 1;
+  const X = (cm) => left + (cm / length) * (right - left), Y = (d) => bottom - ((Math.log10(d) - low) / (high - low)) * (bottom - top);
+  for (const p of parts()) svgNode(svg, "rect", { x: X(p.from), y: top, width: X(p.to) - X(p.from), height: bottom - top, fill: p.color, opacity: 0.28 });
+  for (let e = Math.ceil(low); e <= high; e++) {
+    svgNode(svg, "line", { x1: left, x2: right, y1: Y(10 ** e), y2: Y(10 ** e), stroke: css("--grid") });
+    svgNode(svg, "text", { x: left - 5, y: Y(10 ** e) + 4, "text-anchor": "end" }, power(e));
+  }
+  for (let cm = 0; cm <= length; cm += 5) svgNode(svg, "text", { x: X(cm), y: bottom + 14, "text-anchor": "middle" }, cm);
+  svgNode(svg, "text", { x: right, y: bottom + 28, "text-anchor": "end" }, "cm");
+  svgNode(svg, "text", { x: left, y: bottom + 28 }, t("doseUnit"));
+  const middle = (z) => X((z + 0.5) * DATA.dz), floor = 10 ** low;
+  mc.forEach((d, z) => {
+    if (!(d > 0)) return;
+    svgNode(svg, "line", { x1: middle(z), x2: middle(z), y1: Y(d * (1 + err[z])), y2: Y(Math.max(d * (1 - err[z]), floor)), stroke: css("--mc") });
+    svgNode(svg, "circle", { cx: middle(z), cy: Y(d), r: 1.9, fill: css("--mc") });
+  });
+  svgNode(svg, "path", { d: path(net.map((d, z) => [middle(z), Y(d)])), fill: "none", stroke: css("--model"), "stroke-width": 2 });
+  const marker = middle(state.depth);
+  svgNode(svg, "line", { x1: marker, x2: marker, y1: top, y2: bottom, stroke: css("--accent"), "stroke-width": 1.5 });
+  $("rows").innerHTML = mc.map((d, z) => `<tr><td class="n">${fixed((z + 0.5) * DATA.dz, 2)}</td><td class="n">${scientific(d)}</td><td class="n">${d > 0 ? fixed(100 * err[z], 1) : "–"}</td><td class="n">${scientific(net[z])}</td></tr>`).join("");
+  readout(state.depth);
+}
+function readout(z) {
+  const v = volumes(state.index), mc = at(v.mc, z, 0, 0), net = at(v.net, z, 0, 0);
+  $("depthRead").textContent = `${fixed((z + 0.5) * DATA.dz, 2)} cm:  Geant4 ${scientific(mc)}, U-Net ${scientific(net)} Gy` + (mc > 0 ? `  (${t("ratio")} ${fixed(net / mc, 2)})` : "");
+}
+function sliceAt(event) {
+  const box = $("depthChart").getBoundingClientRect(), x = ((event.clientX - box.left) / box.width) * 376;
+  const slices = DATA.scenarios[state.index].slices;
+  return Math.min(Math.max(Math.floor(((x - DEPTH.left) / (DEPTH.right - DEPTH.left)) * slices), 0), slices - 1);
+}
+
+function lateralChart() {
+  const v = volumes(state.index), svg = $("lateralChart"), z = state.depth;
+  const left = 42, right = 368, top = 18, bottom = 128;
+  svg.replaceChildren();
+  $("lateralTitle").textContent = t("lateral") + fixed((z + 0.5) * DATA.dz, 2) + " cm";
+  svg.setAttribute("aria-label", $("lateralTitle").textContent);
+  const row = (a) => Array.from({ length: 2 * H }, (_, i) => at(a, z, 0, i < H ? H - 1 - i : i - H));
+  const mc = row(v.mc), net = row(v.net), err = row(v.mcErr), maximum = Math.max(...mc.map((d, i) => d * (1 + err[i])), ...net) * 1.05;
+  const X = (i) => left + ((i + 0.5) / (2 * H)) * (right - left), Y = (d) => bottom - (d / maximum) * (bottom - top);
+  const exponent = Math.floor(Math.log10(maximum)), unit = 10 ** exponent;
+  const step = maximum / unit > 5 ? 2 : maximum / unit > 2 ? 1 : 0.5;
+  for (let m = 0; m * unit <= maximum; m += step) {
+    svgNode(svg, "line", { x1: left, x2: right, y1: Y(m * unit), y2: Y(m * unit), stroke: css("--grid") });
+    svgNode(svg, "text", { x: left - 5, y: Y(m * unit) + 4, "text-anchor": "end" }, fixed(m, step < 1 ? 1 : 0));
+  }
+  svgNode(svg, "text", { x: left, y: 10 }, `× ${power(exponent)} Gy`);
+  for (let cm = -8; cm <= 8; cm += 4) svgNode(svg, "text", { x: left + ((cm + H) / (2 * H)) * (right - left), y: bottom + 14, "text-anchor": "middle" }, cm);
+  svgNode(svg, "text", { x: right, y: bottom + 28, "text-anchor": "end" }, "cm");
+  mc.forEach((d, i) => {
+    if (!(d > 0)) return;
+    svgNode(svg, "line", { x1: X(i), x2: X(i), y1: Y(d * (1 + err[i])), y2: Y(Math.max(d * (1 - err[i]), 0)), stroke: css("--mc") });
+    svgNode(svg, "circle", { cx: X(i), cy: Y(d), r: 2.4, fill: css("--mc") });
+  });
+  svgNode(svg, "path", { d: path(net.map((d, i) => [X(i), Y(d)])), fill: "none", stroke: css("--model"), "stroke-width": 2 });
+}
+
+// --- Arayüz ---
+function scenarioName(s) {
+  return `${t(s.particle)} ${fixed(s.energy, 2)} MeV, ${t(s.label)} (${percent(s.passRate)})`;
+}
+function panels() {
+  const s = DATA.scenarios[state.index], v = volumes(state.index), total = s.layers.reduce((sum, l) => sum + l.cm, 0);
+  $("layers").innerHTML = s.layers.map((l) => `<tr><td><span class="chip" style="background:${COLORS[l.material]}"></span>${t(l.material)}</td><td class="n">${fixed(l.cm, 1)}</td><td class="n">${fixed(l.density, 2)}</td></tr>`).join("");
+  $("facts").innerHTML = [[t("source"), `${fixed(s.energy, 2)} MeV ${t(s.particle)}`], [t("total"), `${fixed(total, 1)} cm`],
+    [t("pass"), percent(s.passRate, 1)], [t("cpu"), `${fixed(s.cpuSeconds, 0)} s`]].map(([k, d]) => `<div><dt>${k}</dt><dd>${d}</dd></div>`).join("");
+  const difference = state.quantity === "diff";
+  $("scaleTitle").textContent = difference ? t("diffUnit") : t("doseUnit");
+  $("scaleLow").textContent = difference ? percent(-0.3) : scientific(10 ** v.low);
+  $("scaleHigh").textContent = difference ? "+" + percent(0.3) : scientific(10 ** v.high);
+}
+function outputs() {
+  $("depthOut").textContent = fixed((state.depth + 0.5) * DATA.dz, 2) + " cm";
+  $("cutOut").textContent = state.cut + " cm";
+  $("explodeOut").textContent = fixed(state.explode, 2) + " cm";
+  $("depth").value = state.depth;
+}
+function translate() {
+  document.documentElement.lang = state.lang;
+  for (const node of document.querySelectorAll("[data-t]")) node.textContent = t(node.dataset.t);
+  for (const button of document.querySelectorAll("[data-lang]")) button.setAttribute("aria-pressed", button.dataset.lang === state.lang);
+  $("scenario").replaceChildren(...DATA.scenarios.map((s, i) => new Option(scenarioName(s), i, false, i === state.index)));
+  $("note").textContent = t("note")(DATA);
+}
+function moveSlice(z) { state.depth = z; outputs(); depthChart(); lateralChart(); draw(); }
+function refresh() { translate(); panels(); uploadVolume(); outputs(); depthChart(); lateralChart(); draw(); }
+function choose(index) {
+  state.index = index;
+  const s = DATA.scenarios[index];
+  $("depth").max = s.slices - 1;
+  state.depth = s.shieldSlices + 2; // suyun 1-1,5 cm derinliği
+  refresh();
+}
+function pickQuantity(name) {
+  state.quantity = name;
+  for (const button of document.querySelectorAll("[data-q]")) button.setAttribute("aria-pressed", button.dataset.q === name);
+  panels(); uploadVolume(); draw();
+}
+
+$("scenario").onchange = (e) => choose(Number(e.target.value));
+$("depth").oninput = (e) => moveSlice(Number(e.target.value));
+$("cut").oninput = (e) => { state.cut = Number(e.target.value); outputs(); draw(); };
+$("explode").oninput = (e) => { state.explode = Number(e.target.value); outputs(); draw(); };
+$("depthChart").onpointermove = (e) => readout(sliceAt(e));
+$("depthChart").onpointerleave = () => readout(state.depth);
+$("depthChart").onclick = (e) => moveSlice(sliceAt(e));
+for (const b of document.querySelectorAll("[data-q]")) b.onclick = () => pickQuantity(b.dataset.q);
+for (const b of document.querySelectorAll("[data-lang]")) b.onclick = () => { state.lang = b.dataset.lang; refresh(); };
+const VIEWS = { iso: [-0.62, 0.42], side: [0, 0], front: [Math.PI / 2, 0] };
+for (const b of document.querySelectorAll("[data-view]")) b.onclick = () => { [state.yaw, state.pitch] = VIEWS[b.dataset.view]; state.zoom = 1; draw(); };
+
+const pointers = new Map();
+const spread = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+const zoomBy = (factor) => { state.zoom = Math.min(Math.max(state.zoom * factor, 0.5), 4); draw(); };
+const turn = (dx, dy) => { state.yaw += dx; state.pitch = Math.min(Math.max(state.pitch + dy, -1.5), 1.5); draw(); };
+canvas.onpointerdown = (e) => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); };
+canvas.onpointerup = canvas.onpointercancel = (e) => pointers.delete(e.pointerId);
+canvas.onpointermove = (e) => {
+  const last = pointers.get(e.pointerId);
+  if (!last) return;
+  const before = pointers.size === 2 ? spread() : 0;
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 2) { if (before > 0) zoomBy(spread() / before); } else turn((e.clientX - last[0]) * 0.008, (e.clientY - last[1]) * 0.008);
+};
+canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+canvas.onkeydown = (e) => {
+  const action = { ArrowLeft: () => turn(-0.1, 0), ArrowRight: () => turn(0.1, 0), ArrowUp: () => turn(0, -0.1), ArrowDown: () => turn(0, 0.1), "+": () => zoomBy(1.15), "-": () => zoomBy(1 / 1.15) }[e.key];
+  if (action) { e.preventDefault(); action(); }
+};
+if (gl) {
+  setup();
+  canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+  canvas.addEventListener("webglcontextrestored", () => { setup(); uploadVolume(); draw(); });
+} else {
+  $("fallback").hidden = false;
+  $("scale").hidden = true;
+}
+new ResizeObserver(draw).observe(canvas);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refresh);
+if ((navigator.language || "").toLowerCase().startsWith("tr")) state.lang = "tr";
+pickQuantity("mc");
+choose(Math.max(DATA.scenarios.findIndex((s) => s.label === "median"), 0));
+</script>
+</body>
+</html>
