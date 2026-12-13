@@ -291,8 +291,10 @@ bare-phantom estimate, which is an extrapolation; the two Geant4 runs give the r
 streamlit run app.py
 ```
 
-Needs a checkpoint in `runs/` and `data/xsec_table.h5`. Both are produced by the steps above and
-are not stored in the repository. The interface, like the code comments, is in Turkish.
+Needs a checkpoint in `runs/` and `data/xsec_table.h5`. To skip data generation and training, download
+`pretrained.zip` (three trained networks and the cross-section table) from the repository's Releases
+page and unpack it in the project folder. The speedup card then shows no value, because it needs the Geant4
+run times of the campaign. The interface, like the code comments, is in Turkish.
 
 ### 5. 3D scene
 
@@ -352,3 +354,5 @@ Materials are any NIST name, `B4C` or `PE_B4C_<mass percent>`. Results are per p
 | `docs/` | 3D scene, figures and final metrics |
 | `app.py` | Streamlit demo |
 | `tests/` | Unit and end-to-end tests on synthetic data |
+
+Released under the [MIT License](LICENSE).
