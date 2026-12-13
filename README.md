@@ -15,9 +15,9 @@ validation against Monte Carlo, an optimizer and an interactive demo.
 the prediction within 3%. Thick shields hit by low-energy neutrons remain the weak spot; see
 [Where the model fails](#where-the-model-fails).
 
-[![Interactive 3D scene](docs/figures/scene.jpg)](docs/scene.html)
+[![Interactive 3D scene](docs/figures/scene.jpg)](https://ozgurdenizakgun.github.io/neural-radiation-shielding/)
 
-*Interactive 3D scene (`docs/scene.html`): download the file and open it in any browser, no installation or network needed.*
+**[Open the interactive 3D scene](https://ozgurdenizakgun.github.io/neural-radiation-shielding/)** in the browser. It is a single file (`docs/scene.html`) that also works offline.
 
 ```mermaid
 flowchart LR
