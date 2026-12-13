@@ -1,0 +1,91 @@
+{
+ "winner": {
+  "layers": [
+   [
+    "G4_Pb",
+    4.5
+   ],
+   [
+    "G4_CONCRETE",
+    0.5
+   ],
+   [
+    "PE_B4C_20",
+    5.0
+   ],
+   [
+    "G4_CONCRETE",
+    1.0
+   ]
+  ],
+  "areal_density_g_cm2": 59.898999999999994,
+  "geant4_dose_Gy": 9.893108299207942e-16,
+  "geant4_sem_upper_Gy": 3.1150975391555395e-17,
+  "unet_dose_Gy": 9.584928624913176e-16,
+  "reduction_geant4": 17.730278483156336
+ },
+ "bare": {
+  "layers": [
+   [
+    "G4_AIR",
+    2.0
+   ]
+  ],
+  "areal_density_g_cm2": 0.0024,
+  "geant4_dose_Gy": 1.7540756520898194e-14,
+  "geant4_sem_upper_Gy": 5.285732783272192e-16,
+  "unet_dose_Gy": 1.724764702133737e-14,
+  "reduction_geant4": 1.0
+ },
+ "winner_reversed": {
+  "layers": [
+   [
+    "G4_CONCRETE",
+    1.0
+   ],
+   [
+    "PE_B4C_20",
+    5.0
+   ],
+   [
+    "G4_CONCRETE",
+    0.5
+   ],
+   [
+    "G4_Pb",
+    4.5
+   ]
+  ],
+  "areal_density_g_cm2": 59.898999999999994,
+  "geant4_dose_Gy": 1.0214743535788419e-15,
+  "geant4_sem_upper_Gy": 3.274407734901245e-17,
+  "unet_dose_Gy": 9.928974112739718e-16,
+  "reduction_geant4": 17.171998943920936
+ },
+ "concrete": {
+  "layers": [
+   [
+    "G4_CONCRETE",
+    12.0
+   ]
+  ],
+  "areal_density_g_cm2": 27.599999999999998,
+  "geant4_dose_Gy": 5.494776508437901e-15,
+  "geant4_sem_upper_Gy": 1.7406005974343211e-16,
+  "unet_dose_Gy": 5.570246354076605e-15,
+  "reduction_geant4": 3.1922602300497966
+ },
+ "lead": {
+  "layers": [
+   [
+    "G4_Pb",
+    5.0
+   ]
+  ],
+  "areal_density_g_cm2": 56.75,
+  "geant4_dose_Gy": 1.2156160229665915e-15,
+  "geant4_sem_upper_Gy": 3.8627729067882916e-17,
+  "unet_dose_Gy": 1.2060132817430795e-15,
+  "reduction_geant4": 14.429520662364832
+ }
+}

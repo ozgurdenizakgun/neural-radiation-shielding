@@ -112,7 +112,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("checkpoints", nargs="+", type=Path, help="birden çoğu: Deep Ensemble")
     parser.add_argument("--metrics", type=Path, required=True, help="evaluate.py metrics.json")
-    parser.add_argument("--winner", type=Path, help="optimize.py çıktı klasörü")
+    parser.add_argument("--winner", nargs="*", type=Path, default=[], help="optimize.py çıktı klasörleri")
     parser.add_argument("--dropout-samples", type=int, default=20)
     parser.add_argument("--output", type=Path, default=PROJECT / "docs/scene.html")
     args = parser.parse_args()
@@ -124,9 +124,9 @@ def main() -> None:
         scene_record(scenarios[name], common.RAW, label, surrogate, xsec, args.dropout_samples)
         for name, label in select(document["scenarios"])
     ]
-    if args.winner:
-        for scenario in common.load_scenarios(args.winner / "scenarios.json"):
-            raw = args.winner / "raw"
+    for directory in args.winner:
+        for scenario in common.load_scenarios(directory / "scenarios.json"):
+            raw = directory / "raw"
             status = read_status(raw / scenario["id"], scenario)
             if status is None or status["status"] != "done":
                 raise SystemExit(f"{raw / scenario['id']}: Geant4 doğrulaması henüz koşulmamış.")

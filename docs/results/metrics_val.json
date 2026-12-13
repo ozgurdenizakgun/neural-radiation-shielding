@@ -1,0 +1,2431 @@
+{
+ "split": "val",
+ "checkpoints": [
+  "runs/unet/best.pt",
+  "runs/unet_s1/best.pt",
+  "runs/unet_s2/best.pt"
+ ],
+ "criterion": "gamma %3 / 5 mm, global, eşik %10",
+ "device": "mps",
+ "inference_seconds": 0.006207312496068577,
+ "summary": {
+  "gamma": {
+   "n": 40,
+   "unet": {
+    "gamma_phantom": 0.9192032907367984,
+    "gamma_shield": 0.850714598891883,
+    "high_dose_error_percent": 5.481711182173916,
+    "log10_error": 0.03786505629408469,
+    "log10_error_interface": 0.044229793214259475,
+    "log10_error_interior": 0.03692216639629281,
+    "energy_ratio_shield": 1.0049881577306166,
+    "energy_ratio_phantom": 1.009857832935464
+   },
+   "baseline": {
+    "gamma_phantom": 0.4734088510715912,
+    "gamma_shield": 0.5871224825185914,
+    "high_dose_error_percent": 53.932473778532234,
+    "log10_error": 0.2981265538853089,
+    "log10_error_interface": 0.3152167667720741,
+    "log10_error_interior": 0.29580868822537576,
+    "energy_ratio_shield": 1.0860469595607243,
+    "energy_ratio_phantom": 1.5530340436309245
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9674932871798362,
+    "gamma_shield": 0.9843289512279891
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0168160423636436,
+    "gamma_shape_distance": 0.025759960582945496
+   },
+   "coverage": {
+    "1sigma": 0.6376415800142118,
+    "2sigma": 0.9181193710164358
+   },
+   "geant4_core_seconds_mean": 525.79375,
+   "speedup_vs_one_core": 84705.53888385888
+  },
+  "neutron": {
+   "n": 20,
+   "unet": {
+    "gamma_phantom": 0.885347472455195,
+    "gamma_shield": 0.7980348133581586,
+    "high_dose_error_percent": 9.346026488432633,
+    "log10_error": 0.057369004332086936,
+    "log10_error_interface": 0.06959348899649313,
+    "log10_error_interior": 0.055203300644296883,
+    "energy_ratio_shield": 0.9852388717358064,
+    "energy_ratio_phantom": 1.0235779826312874
+   },
+   "baseline": {
+    "gamma_phantom": 0.34832958714596296,
+    "gamma_shield": 0.3317865761985438,
+    "high_dose_error_percent": 69.59244080485512,
+    "log10_error": 0.22608189455654898,
+    "log10_error_interface": 0.2462293592721092,
+    "log10_error_interior": 0.22068160843660922,
+    "energy_ratio_shield": 0.9791425200274105,
+    "energy_ratio_phantom": 1.2825686836129804
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9803932253106014,
+    "gamma_shield": 0.9715862737428012
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.2999000877141953,
+    "gamma_shape_distance": 0.12753875479102134,
+    "neutron_total_ratio": 1.0133598119020462,
+    "neutron_shape_distance": 0.06847468530759215
+   },
+   "coverage": {
+    "1sigma": 0.5529846255787064,
+    "2sigma": 0.8314305624900887
+   },
+   "geant4_core_seconds_mean": 547.045,
+   "speedup_vs_one_core": 88129.1219584116
+  }
+ },
+ "scenarios": [
+  {
+   "id": "g0006",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9583333333333334,
+    "gamma_shield": 0.6210045662100456,
+    "high_dose_error_percent": 5.284286563545768,
+    "log10_error": 0.03234222531201274,
+    "log10_error_interface": 0.03317180476981405,
+    "log10_error_interior": 0.03213728038683458,
+    "energy_ratio_shield": 1.02305803514149,
+    "energy_ratio_phantom": 0.9987098223103322
+   },
+   "baseline": {
+    "gamma_phantom": 0.483974358974359,
+    "gamma_shield": 0.4931506849315068,
+    "high_dose_error_percent": 36.162786229043064,
+    "log10_error": 0.3512518634625217,
+    "log10_error_interface": 0.32666146298628973,
+    "log10_error_interior": 0.3573268857879361,
+    "energy_ratio_shield": 0.5959477531233401,
+    "energy_ratio_phantom": 1.8720052409582677
+   },
+   "ceiling": {
+    "gamma_phantom": 1.0,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9033563137054443,
+    "gamma_shape_distance": 0.019431300461292267,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6852762510847555,
+    "2sigma": 0.9317327162279433
+   },
+   "geant4_core_seconds": 779.9300000000001
+  },
+  {
+   "id": "g0034",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.964110929853181,
+    "gamma_shield": 0.9188405797101449,
+    "high_dose_error_percent": 3.5392543209298704,
+    "log10_error": 0.02624259003711676,
+    "log10_error_interface": 0.02144552939517665,
+    "log10_error_interior": 0.02641922516978652,
+    "energy_ratio_shield": 0.9791754732813877,
+    "energy_ratio_phantom": 0.9916584737416426
+   },
+   "baseline": {
+    "gamma_phantom": 0.44045676998368677,
+    "gamma_shield": 0.6260869565217392,
+    "high_dose_error_percent": 23.560580541983576,
+    "log10_error": 0.3140071550679426,
+    "log10_error_interface": 0.35463754445222734,
+    "log10_error_interior": 0.31251105001864476,
+    "energy_ratio_shield": 1.2051520504741386,
+    "energy_ratio_phantom": 0.7288640603827874
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9737274220032841,
+    "gamma_shield": 0.9797101449275363
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9902381896972656,
+    "gamma_shape_distance": 0.02424798160791397,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.7182320441988951,
+    "2sigma": 0.9728779507785033
+   },
+   "geant4_core_seconds": 55.160000000000004
+  },
+  {
+   "id": "g0035",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9455782312925171,
+    "gamma_shield": 0.8857142857142857,
+    "high_dose_error_percent": 3.5391923351076193,
+    "log10_error": 0.03352453850699119,
+    "log10_error_interface": 0.031885790286356255,
+    "log10_error_interior": 0.03375840752098779,
+    "energy_ratio_shield": 1.0063951305225909,
+    "energy_ratio_phantom": 1.0048340641459812
+   },
+   "baseline": {
+    "gamma_phantom": 0.7976190476190477,
+    "gamma_shield": 0.6714285714285714,
+    "high_dose_error_percent": 9.004684929352901,
+    "log10_error": 0.2147120290339827,
+    "log10_error_interface": 0.12094321099666501,
+    "log10_error_interior": 0.22809389467384433,
+    "energy_ratio_shield": 1.0508993361389347,
+    "energy_ratio_phantom": 0.8959835351082565
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9372881355932203,
+    "gamma_shield": 0.9571428571428572
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9782640933990479,
+    "gamma_shape_distance": 0.020717384293675423,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6798179059180577,
+    "2sigma": 0.94051593323217
+   },
+   "geant4_core_seconds": 53.79
+  },
+  {
+   "id": "g0050",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.8817733990147784,
+    "gamma_shield": 0.8870056497175142,
+    "high_dose_error_percent": 7.493981474594218,
+    "log10_error": 0.05459576700238167,
+    "log10_error_interface": 0.09834587341496485,
+    "log10_error_interior": 0.0487221769412607,
+    "energy_ratio_shield": 1.0840247777685648,
+    "energy_ratio_phantom": 1.072843365014179
+   },
+   "baseline": {
+    "gamma_phantom": 0.14655172413793102,
+    "gamma_shield": 0.4519774011299435,
+    "high_dose_error_percent": 61.326223662819736,
+    "log10_error": 0.2892143163046818,
+    "log10_error_interface": 0.27120344734214025,
+    "log10_error_interior": 0.2916323210708796,
+    "energy_ratio_shield": 0.7945120393320799,
+    "energy_ratio_phantom": 1.6835068369260513
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9764267990074442,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.1944798231124878,
+    "gamma_shape_distance": 0.09601566195487976,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.49290444654683063,
+    "2sigma": 0.7982497634815515
+   },
+   "geant4_core_seconds": 1411.1
+  },
+  {
+   "id": "g0054",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9326145552560647,
+    "gamma_shield": 0.9418604651162791,
+    "high_dose_error_percent": 5.544434276225311,
+    "log10_error": 0.035115821976970905,
+    "log10_error_interface": 0.04275259453930786,
+    "log10_error_interior": 0.034635787641121206,
+    "energy_ratio_shield": 0.9973706427823077,
+    "energy_ratio_phantom": 0.9660965411134416
+   },
+   "baseline": {
+    "gamma_phantom": 0.0444743935309973,
+    "gamma_shield": 0.686046511627907,
+    "high_dose_error_percent": 124.30398723870925,
+    "log10_error": 0.4406459576902086,
+    "log10_error_interface": 0.4194848703386027,
+    "log10_error_interior": 0.4419761007890591,
+    "energy_ratio_shield": 1.3643672672912783,
+    "energy_ratio_phantom": 2.6320936321985458
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9641434262948207,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9396845102310181,
+    "gamma_shape_distance": 0.02028762921690941,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6519988495829738,
+    "2sigma": 0.9522576934138626
+   },
+   "geant4_core_seconds": 1537.79
+  },
+  {
+   "id": "g0065",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.8596491228070176,
+    "gamma_shield": 0.7631578947368421,
+    "high_dose_error_percent": 4.659715231559085,
+    "log10_error": 0.03619763887852916,
+    "log10_error_interface": 0.03996933666371371,
+    "log10_error_interior": 0.035584165667016915,
+    "energy_ratio_shield": 0.9953632960659291,
+    "energy_ratio_phantom": 0.9651448588980617
+   },
+   "baseline": {
+    "gamma_phantom": 0.6682615629984051,
+    "gamma_shield": 0.3014354066985646,
+    "high_dose_error_percent": 12.917726723672759,
+    "log10_error": 0.2016734999873597,
+    "log10_error_interface": 0.37495488890774853,
+    "log10_error_interior": 0.1734889583959559,
+    "energy_ratio_shield": 1.2237660559312655,
+    "energy_ratio_phantom": 0.8621555842821245
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9564516129032258,
+    "gamma_shield": 0.9785714285714285
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9762813448905945,
+    "gamma_shape_distance": 0.018828339874744415,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6337360814972756,
+    "2sigma": 0.9185027244728737
+   },
+   "geant4_core_seconds": 125.92
+  },
+  {
+   "id": "g0075",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9472140762463344,
+    "gamma_shield": 0.9731543624161074,
+    "high_dose_error_percent": 4.338645942131794,
+    "log10_error": 0.03194919625340505,
+    "log10_error_interface": 0.034573477918385324,
+    "log10_error_interior": 0.03149205102137077,
+    "energy_ratio_shield": 1.0259684431458702,
+    "energy_ratio_phantom": 1.031309060062039
+   },
+   "baseline": {
+    "gamma_phantom": 0.8079178885630498,
+    "gamma_shield": 0.436241610738255,
+    "high_dose_error_percent": 12.650914331895983,
+    "log10_error": 0.10406293361700457,
+    "log10_error_interface": 0.2252685139887279,
+    "log10_error_interior": 0.08294908341587122,
+    "energy_ratio_shield": 1.2567609603586574,
+    "energy_ratio_phantom": 0.9628742887085169
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9711815561959655,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0340524911880493,
+    "gamma_shape_distance": 0.027134452015161514,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6487883683360258,
+    "2sigma": 0.9344103392568659
+   },
+   "geant4_core_seconds": 281.57
+  },
+  {
+   "id": "g0089",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9637377963737797,
+    "gamma_shield": 1.0,
+    "high_dose_error_percent": 5.927451124056704,
+    "log10_error": 0.0373216353705806,
+    "log10_error_interface": 0.046533558851309456,
+    "log10_error_interior": 0.036818071934697556,
+    "energy_ratio_shield": 1.005639687425947,
+    "energy_ratio_phantom": 1.035817612910248
+   },
+   "baseline": {
+    "gamma_phantom": 0.0,
+    "gamma_shield": 0.9130434782608695,
+    "high_dose_error_percent": 208.3099653320166,
+    "log10_error": 0.6925347864513609,
+    "log10_error_interface": 0.6843858951556798,
+    "log10_error_interior": 0.6929802694987276,
+    "energy_ratio_shield": 1.193678684095399,
+    "energy_ratio_phantom": 4.008561514463792
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9820441988950276,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.044150710105896,
+    "gamma_shape_distance": 0.0236457921564579,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.66099340048628,
+    "2sigma": 0.9482459187217784
+   },
+   "geant4_core_seconds": 1584.0900000000001
+  },
+  {
+   "id": "g0090",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.947209653092006,
+    "gamma_shield": 0.9916666666666667,
+    "high_dose_error_percent": 3.823224485612968,
+    "log10_error": 0.02574116974869786,
+    "log10_error_interface": 0.020744483866779902,
+    "log10_error_interior": 0.02625427741869183,
+    "energy_ratio_shield": 1.003893003127394,
+    "energy_ratio_phantom": 0.9921157181641178
+   },
+   "baseline": {
+    "gamma_phantom": 0.693815987933635,
+    "gamma_shield": 0.7444444444444445,
+    "high_dose_error_percent": 14.856933772087979,
+    "log10_error": 0.1728336869275821,
+    "log10_error_interface": 0.30909758345293975,
+    "log10_error_interior": 0.15884086500177816,
+    "energy_ratio_shield": 0.937127716959954,
+    "energy_ratio_phantom": 0.8605753882479859
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9838235294117647,
+    "gamma_shield": 0.994413407821229
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9931073784828186,
+    "gamma_shape_distance": 0.030372563749551773,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6869458128078818,
+    "2sigma": 0.9364532019704433
+   },
+   "geant4_core_seconds": 191.52
+  },
+  {
+   "id": "g0098",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.940983606557377,
+    "gamma_shield": 0.8421052631578947,
+    "high_dose_error_percent": 3.623813848225816,
+    "log10_error": 0.032673487466233275,
+    "log10_error_interface": 0.03333732580036917,
+    "log10_error_interior": 0.03265190577575276,
+    "energy_ratio_shield": 1.0216338605098894,
+    "energy_ratio_phantom": 1.008204484649236
+   },
+   "baseline": {
+    "gamma_phantom": 0.7885245901639344,
+    "gamma_shield": 0.22488038277511962,
+    "high_dose_error_percent": 10.204773891922061,
+    "log10_error": 0.19867626948938027,
+    "log10_error_interface": 0.23185417461297078,
+    "log10_error_interior": 0.19759768289157456,
+    "energy_ratio_shield": 0.8343844121656877,
+    "energy_ratio_phantom": 0.8923173053595106
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9304635761589404,
+    "gamma_shield": 0.9571428571428572
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9963776469230652,
+    "gamma_shape_distance": 0.009572504088282585,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6743626743626744,
+    "2sigma": 0.9516594516594516
+   },
+   "geant4_core_seconds": 73.72
+  },
+  {
+   "id": "g0119",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9138513513513513,
+    "gamma_shield": 0.8362282878411911,
+    "high_dose_error_percent": 3.284525528782346,
+    "log10_error": 0.032300586973449716,
+    "log10_error_interface": 0.02988654833325372,
+    "log10_error_interior": 0.0324658335454457,
+    "energy_ratio_shield": 0.9966190212249885,
+    "energy_ratio_phantom": 0.9948831860893419
+   },
+   "baseline": {
+    "gamma_phantom": 0.7736486486486487,
+    "gamma_shield": 0.46898263027295284,
+    "high_dose_error_percent": 8.934656716146327,
+    "log10_error": 0.1974476698760806,
+    "log10_error_interface": 0.20508582224881913,
+    "log10_error_interior": 0.1969248228708933,
+    "energy_ratio_shield": 0.9085641992137569,
+    "energy_ratio_phantom": 0.8955309125420675
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9261744966442953,
+    "gamma_shield": 0.945679012345679
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.008027195930481,
+    "gamma_shape_distance": 0.010514532215893269,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6957905041605482,
+    "2sigma": 0.956436612824278
+   },
+   "geant4_core_seconds": 70.39
+  },
+  {
+   "id": "g0138",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9700499168053245,
+    "gamma_shield": 0.8714285714285714,
+    "high_dose_error_percent": 3.648242215456726,
+    "log10_error": 0.02843787494202905,
+    "log10_error_interface": 0.029434052588722934,
+    "log10_error_interior": 0.02834834120249272,
+    "energy_ratio_shield": 0.9871911361986402,
+    "energy_ratio_phantom": 0.9962865423439635
+   },
+   "baseline": {
+    "gamma_phantom": 0.31281198003327787,
+    "gamma_shield": 0.6238095238095238,
+    "high_dose_error_percent": 31.475987618911926,
+    "log10_error": 0.4072320317492668,
+    "log10_error_interface": 0.289351237917711,
+    "log10_error_interior": 0.41782670779228015,
+    "energy_ratio_shield": 1.230364968723403,
+    "energy_ratio_phantom": 0.663384783114468
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9817275747508306,
+    "gamma_shield": 0.9952380952380953
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.00575590133667,
+    "gamma_shape_distance": 0.00853821262717247,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.7090962787950384,
+    "2sigma": 0.9621972829297105
+   },
+   "geant4_core_seconds": 33.08
+  },
+  {
+   "id": "g0140",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9482535575679172,
+    "gamma_shield": 0.9393939393939394,
+    "high_dose_error_percent": 6.577262916768681,
+    "log10_error": 0.05480713563344094,
+    "log10_error_interface": 0.05859783427478078,
+    "log10_error_interior": 0.054141439744512534,
+    "energy_ratio_shield": 1.0462565283071918,
+    "energy_ratio_phantom": 1.0228446891404994
+   },
+   "baseline": {
+    "gamma_phantom": 0.0,
+    "gamma_shield": 0.4797979797979798,
+    "high_dose_error_percent": 306.09171624996543,
+    "log10_error": 0.5504464572138713,
+    "log10_error_interface": 0.40458621382833887,
+    "log10_error_interior": 0.5760611398735576,
+    "energy_ratio_shield": 1.0662755723568964,
+    "energy_ratio_phantom": 4.966770590393282
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9532967032967034,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0884243249893188,
+    "gamma_shape_distance": 0.02867867425084114,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.5860597439544808,
+    "2sigma": 0.9007112375533428
+   },
+   "geant4_core_seconds": 1672.94
+  },
+  {
+   "id": "g0144",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9673539518900344,
+    "gamma_shield": 0.9333333333333333,
+    "high_dose_error_percent": 3.3920073540581166,
+    "log10_error": 0.029511883666823016,
+    "log10_error_interface": 0.027417853847108098,
+    "log10_error_interior": 0.029837068214350074,
+    "energy_ratio_shield": 1.0105784260377195,
+    "energy_ratio_phantom": 1.0068778263178297
+   },
+   "baseline": {
+    "gamma_phantom": 0.6615120274914089,
+    "gamma_shield": 0.6541666666666667,
+    "high_dose_error_percent": 13.118871698686563,
+    "log10_error": 0.2674147443412675,
+    "log10_error_interface": 0.18891990446224274,
+    "log10_error_interior": 0.27960433868380974,
+    "energy_ratio_shield": 1.1716013158606962,
+    "energy_ratio_phantom": 0.8336440388380318
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9536082474226805,
+    "gamma_shield": 0.9625
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9945448040962219,
+    "gamma_shape_distance": 0.0071002948097884655,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6904761904761905,
+    "2sigma": 0.9604130808950087
+   },
+   "geant4_core_seconds": 48.47
+  },
+  {
+   "id": "g0150",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.7156862745098039,
+    "gamma_shield": 0.9655172413793104,
+    "high_dose_error_percent": 7.028755580837977,
+    "log10_error": 0.040041901201386336,
+    "log10_error_interface": 0.04106986830155362,
+    "log10_error_interior": 0.03986819155317572,
+    "energy_ratio_shield": 0.9423788031577494,
+    "energy_ratio_phantom": 0.9380950283721189
+   },
+   "baseline": {
+    "gamma_phantom": 0.7100840336134454,
+    "gamma_shield": 0.6275862068965518,
+    "high_dose_error_percent": 13.671487915567369,
+    "log10_error": 0.1331562462167029,
+    "log10_error_interface": 0.16561736560698803,
+    "log10_error_interior": 0.12767088095792534,
+    "energy_ratio_shield": 1.2023066608720157,
+    "energy_ratio_phantom": 1.1194411263356923
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9745042492917847,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9582630395889282,
+    "gamma_shape_distance": 0.02175281196832657,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.5386237806485631,
+    "2sigma": 0.8631689955180596
+   },
+   "geant4_core_seconds": 570.98
+  },
+  {
+   "id": "g0160",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9588235294117647,
+    "gamma_shield": 0.7571428571428571,
+    "high_dose_error_percent": 4.340528249526689,
+    "log10_error": 0.041286324687294214,
+    "log10_error_interface": 0.09301942627574553,
+    "log10_error_interior": 0.03377057348045393,
+    "energy_ratio_shield": 0.9188153787631477,
+    "energy_ratio_phantom": 0.9710446427872986
+   },
+   "baseline": {
+    "gamma_phantom": 0.18088235294117647,
+    "gamma_shield": 0.7142857142857143,
+    "high_dose_error_percent": 51.39201666834376,
+    "log10_error": 0.4075099106698177,
+    "log10_error_interface": 0.39529244854342027,
+    "log10_error_interior": 0.4092848555871256,
+    "energy_ratio_shield": 1.1989269843110026,
+    "energy_ratio_phantom": 1.8376738423397874
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9898255813953488,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9719584584236145,
+    "gamma_shape_distance": 0.010438567958772182,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6277884002549394,
+    "2sigma": 0.9130019120458891
+   },
+   "geant4_core_seconds": 947.8299999999999
+  },
+  {
+   "id": "g0191",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9812206572769953,
+    "gamma_shield": 1.0,
+    "high_dose_error_percent": 4.1463375825615465,
+    "log10_error": 0.029284597632985306,
+    "log10_error_interface": 0.024114777127556487,
+    "log10_error_interior": 0.029573548886089915,
+    "energy_ratio_shield": 0.9847966801916167,
+    "energy_ratio_phantom": 0.9897861986667671
+   },
+   "baseline": {
+    "gamma_phantom": 0.4131455399061033,
+    "gamma_shield": 0.8736842105263158,
+    "high_dose_error_percent": 35.63930987228969,
+    "log10_error": 0.3770366356705274,
+    "log10_error_interface": 0.3243958316956435,
+    "log10_error_interior": 0.3799788255835699,
+    "energy_ratio_shield": 1.2232941068992114,
+    "energy_ratio_phantom": 1.7146083764380222
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9832572298325722,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0013561248779297,
+    "gamma_shape_distance": 0.011714738793671131,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.7029112592072957,
+    "2sigma": 0.9659768502279902
+   },
+   "geant4_core_seconds": 941.4499999999999
+  },
+  {
+   "id": "g0192",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9323899371069182,
+    "gamma_shield": 0.7773109243697479,
+    "high_dose_error_percent": 5.065784859845964,
+    "log10_error": 0.04031884272198008,
+    "log10_error_interface": 0.06908659677057016,
+    "log10_error_interior": 0.03520209705778248,
+    "energy_ratio_shield": 1.0369732846024182,
+    "energy_ratio_phantom": 1.031478425995062
+   },
+   "baseline": {
+    "gamma_phantom": 0.6116352201257862,
+    "gamma_shield": 0.4411764705882353,
+    "high_dose_error_percent": 16.3953817659088,
+    "log10_error": 0.18003770860296112,
+    "log10_error_interface": 0.30782035227515214,
+    "log10_error_interior": 0.15730978598289702,
+    "energy_ratio_shield": 1.1769619361710861,
+    "energy_ratio_phantom": 0.8399024479312581
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9734375,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9888898730278015,
+    "gamma_shape_distance": 0.02317940630018711,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6207398776580251,
+    "2sigma": 0.9161083600349549
+   },
+   "geant4_core_seconds": 134.03
+  },
+  {
+   "id": "g0210",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9587155963302753,
+    "gamma_shield": 0.9441860465116279,
+    "high_dose_error_percent": 4.417040366458612,
+    "log10_error": 0.03186858448536849,
+    "log10_error_interface": 0.04248524197688468,
+    "log10_error_interior": 0.030416200097621412,
+    "energy_ratio_shield": 0.9259178500528805,
+    "energy_ratio_phantom": 0.9843361071200357
+   },
+   "baseline": {
+    "gamma_phantom": 0.6773700305810397,
+    "gamma_shield": 0.6558139534883721,
+    "high_dose_error_percent": 22.29560327604791,
+    "log10_error": 0.2666957037377232,
+    "log10_error_interface": 0.39555496521519634,
+    "log10_error_interior": 0.24906744552782473,
+    "energy_ratio_shield": 1.172726405189909,
+    "energy_ratio_phantom": 1.419863129041595
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9787556904400607,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.999099850654602,
+    "gamma_shape_distance": 0.05349027365446091,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6893366918555835,
+    "2sigma": 0.9445843828715366
+   },
+   "geant4_core_seconds": 686.22
+  },
+  {
+   "id": "g0220",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9183006535947712,
+    "gamma_shield": 0.8428571428571429,
+    "high_dose_error_percent": 4.1476156185334965,
+    "log10_error": 0.03255926574868981,
+    "log10_error_interface": 0.035696691069979414,
+    "log10_error_interior": 0.03207554612465981,
+    "energy_ratio_shield": 1.0069265514225232,
+    "energy_ratio_phantom": 0.9793928931304416
+   },
+   "baseline": {
+    "gamma_phantom": 0.5800653594771242,
+    "gamma_shield": 0.5714285714285714,
+    "high_dose_error_percent": 14.306940769132085,
+    "log10_error": 0.21002675993441672,
+    "log10_error_interface": 0.3614118863664475,
+    "log10_error_interior": 0.18668657840995148,
+    "energy_ratio_shield": 1.5690959869103884,
+    "energy_ratio_phantom": 0.8356090681391841
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9724919093851133,
+    "gamma_shield": 0.9714285714285714
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0023168325424194,
+    "gamma_shape_distance": 0.00904365535825491,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6472868217054264,
+    "2sigma": 0.9525939177101967
+   },
+   "geant4_core_seconds": 115.72
+  },
+  {
+   "id": "g0222",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9286871961102107,
+    "gamma_shield": 0.9728395061728395,
+    "high_dose_error_percent": 3.9119782588635235,
+    "log10_error": 0.0274960462135838,
+    "log10_error_interface": 0.024980932099201342,
+    "log10_error_interior": 0.02758086240080813,
+    "energy_ratio_shield": 1.0179010402890765,
+    "energy_ratio_phantom": 0.982979955998517
+   },
+   "baseline": {
+    "gamma_phantom": 0.6256077795786061,
+    "gamma_shield": 0.5950617283950618,
+    "high_dose_error_percent": 17.12080814796441,
+    "log10_error": 0.26026049225893344,
+    "log10_error_interface": 0.3062204440447696,
+    "log10_error_interior": 0.2587105767940206,
+    "energy_ratio_shield": 1.1797590817846295,
+    "energy_ratio_phantom": 0.7986145013020063
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9565943238731218,
+    "gamma_shield": 0.9876543209876543
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0052469968795776,
+    "gamma_shape_distance": 0.017736857756972313,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.689818095913064,
+    "2sigma": 0.9581856839121191
+   },
+   "geant4_core_seconds": 68.09
+  },
+  {
+   "id": "g0232",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9821717990275527,
+    "gamma_shield": 0.8571428571428571,
+    "high_dose_error_percent": 3.7431160358364974,
+    "log10_error": 0.03569873565697245,
+    "log10_error_interface": 0.05911779063489985,
+    "log10_error_interior": 0.031626757771855474,
+    "energy_ratio_shield": 1.113472832129205,
+    "energy_ratio_phantom": 0.998570020638487
+   },
+   "baseline": {
+    "gamma_phantom": 0.6029173419773096,
+    "gamma_shield": 0.7023809523809523,
+    "high_dose_error_percent": 12.46651373575001,
+    "log10_error": 0.12389542382181282,
+    "log10_error_interface": 0.3438051044284062,
+    "log10_error_interior": 0.08565873640171748,
+    "energy_ratio_shield": 0.9746329229970095,
+    "energy_ratio_phantom": 0.9528425074740203
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9842271293375394,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9968854188919067,
+    "gamma_shape_distance": 0.02895042672753334,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6724565756823822,
+    "2sigma": 0.9400921658986175
+   },
+   "geant4_core_seconds": 236.67
+  },
+  {
+   "id": "g0236",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9494007989347537,
+    "gamma_shield": 0.9212121212121213,
+    "high_dose_error_percent": 5.393303477251178,
+    "log10_error": 0.038404757500188916,
+    "log10_error_interface": 0.05621401864068558,
+    "log10_error_interior": 0.03578460411319912,
+    "energy_ratio_shield": 0.9537535945407843,
+    "energy_ratio_phantom": 0.9549069370503277
+   },
+   "baseline": {
+    "gamma_phantom": 0.08788282290279627,
+    "gamma_shield": 0.7393939393939394,
+    "high_dose_error_percent": 70.01481711931213,
+    "log10_error": 0.38845022633874476,
+    "log10_error_interface": 0.38486923198364825,
+    "log10_error_interior": 0.3889770949662452,
+    "energy_ratio_shield": 1.183668852537496,
+    "energy_ratio_phantom": 1.9255058931055453
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9905020352781547,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9035822153091431,
+    "gamma_shape_distance": 0.046588122844696045,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.5715829281469476,
+    "2sigma": 0.893030794165316
+   },
+   "geant4_core_seconds": 1308.3300000000002
+  },
+  {
+   "id": "g0258",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.965,
+    "gamma_shield": 0.9714285714285714,
+    "high_dose_error_percent": 3.7773382250828247,
+    "log10_error": 0.026580457139136673,
+    "log10_error_interface": 0.02304897681732674,
+    "log10_error_interior": 0.026863284774508476,
+    "energy_ratio_shield": 0.990474504267913,
+    "energy_ratio_phantom": 0.9881474256580667
+   },
+   "baseline": {
+    "gamma_phantom": 0.4166666666666667,
+    "gamma_shield": 0.6126984126984127,
+    "high_dose_error_percent": 23.879393364908466,
+    "log10_error": 0.3244428723142163,
+    "log10_error_interface": 0.3060603298218899,
+    "log10_error_interior": 0.32591508121625123,
+    "energy_ratio_shield": 1.2253533851514582,
+    "energy_ratio_phantom": 0.7208408403813661
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9787928221859706,
+    "gamma_shield": 0.9777777777777777
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9875653386116028,
+    "gamma_shape_distance": 0.004614473786205053,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.7059588862867552,
+    "2sigma": 0.9682539682539683
+   },
+   "geant4_core_seconds": 52.94
+  },
+  {
+   "id": "g0289",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9231950844854071,
+    "gamma_shield": 0.9081885856079405,
+    "high_dose_error_percent": 3.624140815412863,
+    "log10_error": 0.026717333345931328,
+    "log10_error_interface": 0.024338003100243182,
+    "log10_error_interior": 0.026884276076122725,
+    "energy_ratio_shield": 0.9926528524945236,
+    "energy_ratio_phantom": 0.9906767664952126
+   },
+   "baseline": {
+    "gamma_phantom": 0.6820276497695853,
+    "gamma_shield": 0.18114143920595532,
+    "high_dose_error_percent": 15.113047111403292,
+    "log10_error": 0.21206873910141427,
+    "log10_error_interface": 0.19590165407843668,
+    "log10_error_interior": 0.2132030831445186,
+    "energy_ratio_shield": 0.794593741746037,
+    "energy_ratio_phantom": 0.8450314117285516
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9628482972136223,
+    "gamma_shield": 0.9950372208436724
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9905840754508972,
+    "gamma_shape_distance": 0.012932811863720417,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6868782567503553,
+    "2sigma": 0.9512079583135955
+   },
+   "geant4_core_seconds": 127.03
+  },
+  {
+   "id": "g0301",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9607535321821036,
+    "gamma_shield": 0.8023255813953488,
+    "high_dose_error_percent": 3.968046526656013,
+    "log10_error": 0.03129597733801616,
+    "log10_error_interface": 0.036326520899863844,
+    "log10_error_interior": 0.030753267710041502,
+    "energy_ratio_shield": 0.999611832520789,
+    "energy_ratio_phantom": 1.007245978388092
+   },
+   "baseline": {
+    "gamma_phantom": 0.6169544740973313,
+    "gamma_shield": 0.6744186046511628,
+    "high_dose_error_percent": 15.097021172388924,
+    "log10_error": 0.1324996574376854,
+    "log10_error_interface": 0.27415422938988376,
+    "log10_error_interior": 0.11721762307551419,
+    "energy_ratio_shield": 1.3207233448829718,
+    "energy_ratio_phantom": 0.8734270470056669
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9768875192604006,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9873508810997009,
+    "gamma_shape_distance": 0.023546719923615456,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6997832369942196,
+    "2sigma": 0.958092485549133
+   },
+   "geant4_core_seconds": 180.42000000000002
+  },
+  {
+   "id": "g0305",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.8312101910828026,
+    "gamma_shield": 0.7982062780269058,
+    "high_dose_error_percent": 15.063421945473406,
+    "log10_error": 0.08284353162532683,
+    "log10_error_interface": 0.08275398482904239,
+    "log10_error_interior": 0.08286020577847189,
+    "energy_ratio_shield": 1.0765768691752646,
+    "energy_ratio_phantom": 1.1724059760734697
+   },
+   "baseline": {
+    "gamma_phantom": 0.0,
+    "gamma_shield": 0.6502242152466368,
+    "high_dose_error_percent": 214.83229342211644,
+    "log10_error": 0.5900523133541308,
+    "log10_error_interface": 0.46983182822857933,
+    "log10_error_interior": 0.612445607308667,
+    "energy_ratio_shield": 0.6883304507568667,
+    "energy_ratio_phantom": 5.016357576943073
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9921875,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.1914671659469604,
+    "gamma_shape_distance": 0.06211842596530914,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.2411660777385159,
+    "2sigma": 0.700530035335689
+   },
+   "geant4_core_seconds": 1681.3
+  },
+  {
+   "id": "g0315",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9672386895475819,
+    "gamma_shield": 0.9875,
+    "high_dose_error_percent": 4.43688592133971,
+    "log10_error": 0.030391590641613876,
+    "log10_error_interface": 0.04191530588162793,
+    "log10_error_interior": 0.02972414686801688,
+    "energy_ratio_shield": 0.9716260950456412,
+    "energy_ratio_phantom": 0.9840348760199336
+   },
+   "baseline": {
+    "gamma_phantom": 0.5507020280811232,
+    "gamma_shield": 0.95,
+    "high_dose_error_percent": 32.01828318445024,
+    "log10_error": 0.36848648803952483,
+    "log10_error_interface": 0.32446766173598707,
+    "log10_error_interior": 0.37103604447554567,
+    "energy_ratio_shield": 1.0705338459591045,
+    "energy_ratio_phantom": 1.6754341387511915
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9906832298136646,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9985079765319824,
+    "gamma_shape_distance": 0.020055143162608147,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.7114695340501792,
+    "2sigma": 0.9655913978494624
+   },
+   "geant4_core_seconds": 877.8599999999999
+  },
+  {
+   "id": "g0324",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.981418918918919,
+    "gamma_shield": 0.7142857142857143,
+    "high_dose_error_percent": 4.141413194316664,
+    "log10_error": 0.03797427721836304,
+    "log10_error_interface": 0.09232748339982294,
+    "log10_error_interior": 0.030589311853528135,
+    "energy_ratio_shield": 1.0266310874062765,
+    "energy_ratio_phantom": 1.0021750284846231
+   },
+   "baseline": {
+    "gamma_phantom": 0.46621621621621623,
+    "gamma_shield": 0.23214285714285715,
+    "high_dose_error_percent": 16.132821561007102,
+    "log10_error": 0.17913924934509712,
+    "log10_error_interface": 0.4032677104899591,
+    "log10_error_interior": 0.1486869349535104,
+    "energy_ratio_shield": 0.560009103011599,
+    "energy_ratio_phantom": 1.0191551118571052
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9947916666666666,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9587131142616272,
+    "gamma_shape_distance": 0.024825122207403183,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6948584202682563,
+    "2sigma": 0.9549180327868853
+   },
+   "geant4_core_seconds": 298.20000000000005
+  },
+  {
+   "id": "g0326",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.523680649526387,
+    "gamma_shield": 0.39197530864197533,
+    "high_dose_error_percent": 31.96862175637441,
+    "log10_error": 0.11916864101846492,
+    "log10_error_interface": 0.13760023733413254,
+    "log10_error_interior": 0.1173033100807696,
+    "energy_ratio_shield": 1.1571498372513147,
+    "energy_ratio_phantom": 1.3223451904157042
+   },
+   "baseline": {
+    "gamma_phantom": 0.5142083897158322,
+    "gamma_shield": 0.3333333333333333,
+    "high_dose_error_percent": 24.611022775595394,
+    "log10_error": 0.1662252255998313,
+    "log10_error_interface": 0.2832398440499434,
+    "log10_error_interior": 0.15438302149226407,
+    "energy_ratio_shield": 0.5963601080901485,
+    "energy_ratio_phantom": 1.261007414497586
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9575033200531209,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.2535696029663086,
+    "gamma_shape_distance": 0.10464461147785187,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.1,
+    "2sigma": 0.3587962962962963
+   },
+   "geant4_core_seconds": 668.19
+  },
+  {
+   "id": "g0350",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.8284789644012945,
+    "gamma_shield": 0.6753731343283582,
+    "high_dose_error_percent": 4.377852125558987,
+    "log10_error": 0.03813782070547002,
+    "log10_error_interface": 0.03860629067065726,
+    "log10_error_interior": 0.03806051124755052,
+    "energy_ratio_shield": 0.9673827250672753,
+    "energy_ratio_phantom": 0.9707198423523966
+   },
+   "baseline": {
+    "gamma_phantom": 0.6229773462783171,
+    "gamma_shield": 0.16791044776119404,
+    "high_dose_error_percent": 13.497522291621996,
+    "log10_error": 0.20896131646003058,
+    "log10_error_interface": 0.284949061729937,
+    "log10_error_interior": 0.1964215295976956,
+    "energy_ratio_shield": 1.1715660384204243,
+    "energy_ratio_phantom": 0.8658943284525936
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9433656957928802,
+    "gamma_shield": 0.9664179104477612
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9922142624855042,
+    "gamma_shape_distance": 0.008603301830589771,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6362275449101796,
+    "2sigma": 0.9344311377245509
+   },
+   "geant4_core_seconds": 76.56
+  },
+  {
+   "id": "g0356",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9567474048442907,
+    "gamma_shield": 0.9333333333333333,
+    "high_dose_error_percent": 3.3471968086228014,
+    "log10_error": 0.029009932132219456,
+    "log10_error_interface": 0.027236721318030916,
+    "log10_error_interior": 0.029162402068085017,
+    "energy_ratio_shield": 0.9891295794876105,
+    "energy_ratio_phantom": 0.99539271592831
+   },
+   "baseline": {
+    "gamma_phantom": 0.5121107266435986,
+    "gamma_shield": 0.5857142857142857,
+    "high_dose_error_percent": 17.418907904599738,
+    "log10_error": 0.3113295387241869,
+    "log10_error_interface": 0.17752882139004297,
+    "log10_error_interior": 0.3228345934649524,
+    "energy_ratio_shield": 1.2247287321676688,
+    "energy_ratio_phantom": 0.794181372771247
+   },
+   "ceiling": {
+    "gamma_phantom": 0.964041095890411,
+    "gamma_shield": 0.9333333333333333
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0095144510269165,
+    "gamma_shape_distance": 0.014471929520368576,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.7107609988109393,
+    "2sigma": 0.9595719381688466
+   },
+   "geant4_core_seconds": 41.52
+  },
+  {
+   "id": "g0359",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.988950276243094,
+    "gamma_shield": 1.0,
+    "high_dose_error_percent": 4.313547734098894,
+    "log10_error": 0.02233058387037329,
+    "log10_error_interface": 0.016761266426509533,
+    "log10_error_interior": 0.022568116768942364,
+    "energy_ratio_shield": 0.9884149760237767,
+    "energy_ratio_phantom": 1.0044314576784092
+   },
+   "baseline": {
+    "gamma_phantom": 0.2776243093922652,
+    "gamma_shield": 0.6079136690647482,
+    "high_dose_error_percent": 34.91929748812778,
+    "log10_error": 0.3262407466051733,
+    "log10_error_interface": 0.4076911024866593,
+    "log10_error_interior": 0.32276691108721617,
+    "energy_ratio_shield": 0.9737967556587324,
+    "energy_ratio_phantom": 0.6489565945913057
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9986168741355463,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9904302358627319,
+    "gamma_shape_distance": 0.02490084618330002,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.7225841476655809,
+    "2sigma": 0.9728555917480999
+   },
+   "geant4_core_seconds": 97.75
+  },
+  {
+   "id": "g0364",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.8256578947368421,
+    "gamma_shield": 0.7534246575342466,
+    "high_dose_error_percent": 4.206673241113762,
+    "log10_error": 0.040472637340048946,
+    "log10_error_interface": 0.045324956454896995,
+    "log10_error_interior": 0.03959971872284917,
+    "energy_ratio_shield": 0.9736202101861587,
+    "energy_ratio_phantom": 0.9703851213038865
+   },
+   "baseline": {
+    "gamma_phantom": 0.6694078947368421,
+    "gamma_shield": 0.3698630136986301,
+    "high_dose_error_percent": 11.725689060038084,
+    "log10_error": 0.201704411769883,
+    "log10_error_interface": 0.2459232518526375,
+    "log10_error_interior": 0.19374959498351108,
+    "energy_ratio_shield": 1.6753677039046029,
+    "energy_ratio_phantom": 0.8793768603096458
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9449838187702265,
+    "gamma_shield": 0.96
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0051506757736206,
+    "gamma_shape_distance": 0.01371188834309578,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6375744830003505,
+    "2sigma": 0.9341044514546092
+   },
+   "geant4_core_seconds": 76.28999999999999
+  },
+  {
+   "id": "g0369",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.912751677852349,
+    "gamma_shield": 0.8333333333333334,
+    "high_dose_error_percent": 3.6131833455103686,
+    "log10_error": 0.03256336137159378,
+    "log10_error_interface": 0.02916403360018844,
+    "log10_error_interior": 0.03274544215914534,
+    "energy_ratio_shield": 0.9794633036979886,
+    "energy_ratio_phantom": 1.0072119647384095
+   },
+   "baseline": {
+    "gamma_phantom": 0.7953020134228188,
+    "gamma_shield": 0.7444444444444445,
+    "high_dose_error_percent": 8.81642099933816,
+    "log10_error": 0.20362934210080988,
+    "log10_error_interface": 0.060619924847387124,
+    "log10_error_interior": 0.21128950474150968,
+    "energy_ratio_shield": 1.0682724816084677,
+    "energy_ratio_phantom": 0.9204821149029854
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9158249158249159,
+    "gamma_shield": 0.9111111111111111
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9995605945587158,
+    "gamma_shape_distance": 0.006672614719718695,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.7061594202898551,
+    "2sigma": 0.9644927536231884
+   },
+   "geant4_core_seconds": 45.04
+  },
+  {
+   "id": "g0377",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.86,
+    "gamma_shield": 0.4827586206896552,
+    "high_dose_error_percent": 3.7779757140283707,
+    "log10_error": 0.03936670149637394,
+    "log10_error_interface": 0.04013229908002961,
+    "log10_error_interior": 0.039331950350388695,
+    "energy_ratio_shield": 1.01105187741091,
+    "energy_ratio_phantom": 0.9848350651428956
+   },
+   "baseline": {
+    "gamma_phantom": 0.8516666666666667,
+    "gamma_shield": 0.6379310344827587,
+    "high_dose_error_percent": 9.090945051787282,
+    "log10_error": 0.1706426095574698,
+    "log10_error_interface": 0.15208002912659296,
+    "log10_error_interior": 0.17148529464807538,
+    "energy_ratio_shield": 1.1536908230183376,
+    "energy_ratio_phantom": 0.9738087215293108
+   },
+   "ceiling": {
+    "gamma_phantom": 0.93,
+    "gamma_shield": 0.9
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0083867311477661,
+    "gamma_shape_distance": 0.009343289770185947,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6784550953932061,
+    "2sigma": 0.9488134015821312
+   },
+   "geant4_core_seconds": 35.04
+  },
+  {
+   "id": "g0383",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9479305740987984,
+    "gamma_shield": 0.8842105263157894,
+    "high_dose_error_percent": 6.754018555159863,
+    "log10_error": 0.042281089223388586,
+    "log10_error_interface": 0.036052264789668796,
+    "log10_error_interior": 0.042881208609278534,
+    "energy_ratio_shield": 0.9264059578146788,
+    "energy_ratio_phantom": 1.0149862593196368
+   },
+   "baseline": {
+    "gamma_phantom": 0.0,
+    "gamma_shield": 0.9263157894736842,
+    "high_dose_error_percent": 332.23460221042177,
+    "log10_error": 0.73095558317263,
+    "log10_error_interface": 0.684290046834098,
+    "log10_error_interior": 0.7354515902070915,
+    "energy_ratio_shield": 1.1210905092641137,
+    "energy_ratio_phantom": 5.527837877291129
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9435261707988981,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.133525013923645,
+    "gamma_shape_distance": 0.051622174680233,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.7137203166226913,
+    "2sigma": 0.9650395778364116
+   },
+   "geant4_core_seconds": 1574.1
+  },
+  {
+   "id": "g0387",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9492656875834445,
+    "gamma_shield": 0.7388888888888889,
+    "high_dose_error_percent": 5.241974419776705,
+    "log10_error": 0.03456641062976216,
+    "log10_error_interface": 0.038887482326258396,
+    "log10_error_interior": 0.03397611013744161,
+    "energy_ratio_shield": 1.046162734029148,
+    "energy_ratio_phantom": 1.0352483893920572
+   },
+   "baseline": {
+    "gamma_phantom": 0.1548731642189586,
+    "gamma_shield": 0.7277777777777777,
+    "high_dose_error_percent": 65.8470883677509,
+    "log10_error": 0.3769864579496907,
+    "log10_error_interface": 0.37337423408862036,
+    "log10_error_interior": 0.3774798995485616,
+    "energy_ratio_shield": 1.1030408625978272,
+    "energy_ratio_phantom": 1.8397014815012243
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9830985915492958,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0816720724105835,
+    "gamma_shape_distance": 0.011173752136528492,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.6190214403518417,
+    "2sigma": 0.9112149532710281
+   },
+   "geant4_core_seconds": 1082.0
+  },
+  {
+   "id": "g0394",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9570552147239264,
+    "gamma_shield": 0.9971014492753624,
+    "high_dose_error_percent": 3.4665624596087277,
+    "log10_error": 0.02297205792053164,
+    "log10_error_interface": 0.019801921346034507,
+    "log10_error_interior": 0.023087906549055442,
+    "energy_ratio_shield": 0.9935566528566695,
+    "energy_ratio_phantom": 0.9886776262474146
+   },
+   "baseline": {
+    "gamma_phantom": 0.6825153374233128,
+    "gamma_shield": 0.8608695652173913,
+    "high_dose_error_percent": 15.149147991251322,
+    "log10_error": 0.22332097328466383,
+    "log10_error_interface": 0.29535687550979906,
+    "log10_error_interior": 0.22068843148974507,
+    "energy_ratio_shield": 0.9626877086730802,
+    "energy_ratio_phantom": 0.8271534103716345
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9626749611197511,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0024868249893188,
+    "gamma_shape_distance": 0.016661837697029114,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.7082082082082082,
+    "2sigma": 0.9647147147147147
+   },
+   "geant4_core_seconds": 110.81
+  },
+  {
+   "id": "g0395",
+   "particle": "gamma",
+   "unet": {
+    "gamma_phantom": 0.9226869455006337,
+    "gamma_shield": 0.7131474103585658,
+    "high_dose_error_percent": 6.319096852051739,
+    "log10_error": 0.05020924112966167,
+    "log10_error_interface": 0.0450325728489253,
+    "log10_error_interior": 0.05133107242754893,
+    "energy_ratio_shield": 1.025511737799417,
+    "energy_ratio_phantom": 1.0371771791200717
+   },
+   "baseline": {
+    "gamma_phantom": 0.01394169835234474,
+    "gamma_shield": 0.5258964143426295,
+    "high_dose_error_percent": 180.69275897695204,
+    "log10_error": 0.4491541221317648,
+    "log10_error_interface": 0.27851166437173625,
+    "log10_error_interior": 0.48613388260431306,
+    "energy_ratio_shield": 1.0169575178192936,
+    "energy_ratio_phantom": 3.2303868387205745
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9659520807061791,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.107599139213562,
+    "gamma_shape_distance": 0.0525192953646183,
+    "neutron_total_ratio": null,
+    "neutron_shape_distance": null
+   },
+   "coverage": {
+    "1sigma": 0.5578141499472017,
+    "2sigma": 0.9007391763463569
+   },
+   "geant4_core_seconds": 1077.9099999999999
+  },
+  {
+   "id": "n0009",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.49065420560747663,
+    "gamma_shield": 0.8383233532934131,
+    "high_dose_error_percent": 28.339782887853225,
+    "log10_error": 0.11455571292921007,
+    "log10_error_interface": 0.16796932520253402,
+    "log10_error_interior": 0.10132289732369812,
+    "energy_ratio_shield": 0.9033504591544158,
+    "energy_ratio_phantom": 1.3513594885592706
+   },
+   "baseline": {
+    "gamma_phantom": 0.0,
+    "gamma_shield": 0.17764471057884232,
+    "high_dose_error_percent": 137.77975483495385,
+    "log10_error": 0.3389981381065015,
+    "log10_error_interface": 0.47755305270714515,
+    "log10_error_interior": 0.30467221403273176,
+    "energy_ratio_shield": 0.7252106038353511,
+    "energy_ratio_phantom": 2.309302496724547
+   },
+   "ceiling": {
+    "gamma_phantom": 1.0,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 6.693259239196777,
+    "gamma_shape_distance": 0.3580109179019928,
+    "neutron_total_ratio": 0.9709049463272095,
+    "neutron_shape_distance": 0.11303571611642838
+   },
+   "coverage": {
+    "1sigma": 0.1445822454308094,
+    "2sigma": 0.3577023498694517
+   },
+   "geant4_core_seconds": 1610.29
+  },
+  {
+   "id": "n0015",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.9774330042313117,
+    "gamma_shield": 0.8488063660477454,
+    "high_dose_error_percent": 4.740935441019486,
+    "log10_error": 0.0339779479326381,
+    "log10_error_interface": 0.04240539983192835,
+    "log10_error_interior": 0.03278386789052265,
+    "energy_ratio_shield": 0.995963728365634,
+    "energy_ratio_phantom": 1.0059685564271772
+   },
+   "baseline": {
+    "gamma_phantom": 0.6008462623413258,
+    "gamma_shield": 0.5305039787798409,
+    "high_dose_error_percent": 25.82479977293936,
+    "log10_error": 0.08079510051590731,
+    "log10_error_interface": 0.0870079033053695,
+    "log10_error_interior": 0.0799148040371472,
+    "energy_ratio_shield": 0.8305961136726785,
+    "energy_ratio_phantom": 1.1901311387818345
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9778393351800554,
+    "gamma_shield": 0.9919571045576407
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9947702884674072,
+    "gamma_shape_distance": 0.16437697410583496,
+    "neutron_total_ratio": 1.0403746366500854,
+    "neutron_shape_distance": 0.021931249648332596
+   },
+   "coverage": {
+    "1sigma": 0.6591327201051248,
+    "2sigma": 0.933245729303548
+   },
+   "geant4_core_seconds": 223.01000000000002
+  },
+  {
+   "id": "n0023",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 1.0,
+    "gamma_shield": 0.9384615384615385,
+    "high_dose_error_percent": 5.243673753525088,
+    "log10_error": 0.057724651101810506,
+    "log10_error_interface": 0.045375691902617525,
+    "log10_error_interior": 0.059083695123762395,
+    "energy_ratio_shield": 0.9455864910192251,
+    "energy_ratio_phantom": 1.0327267152747621
+   },
+   "baseline": {
+    "gamma_phantom": 0.06097560975609756,
+    "gamma_shield": 0.4153846153846154,
+    "high_dose_error_percent": 62.751880827968485,
+    "log10_error": 0.4315913411987552,
+    "log10_error_interface": 0.5187187213817177,
+    "log10_error_interior": 0.4220026368509233,
+    "energy_ratio_shield": 0.6881082023610341,
+    "energy_ratio_phantom": 0.3830803057745493
+   },
+   "ceiling": {
+    "gamma_phantom": 1.0,
+    "gamma_shield": 0.9827586206896551
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.0571492910385132,
+    "gamma_shape_distance": 0.04499959200620651,
+    "neutron_total_ratio": 0.9297731518745422,
+    "neutron_shape_distance": 0.06506377458572388
+   },
+   "coverage": {
+    "1sigma": 0.6130500758725341,
+    "2sigma": 0.9119878603945372
+   },
+   "geant4_core_seconds": 62.39
+  },
+  {
+   "id": "n0026",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.9763779527559056,
+    "gamma_shield": 0.9342105263157895,
+    "high_dose_error_percent": 5.311137479079045,
+    "log10_error": 0.028752578609885875,
+    "log10_error_interface": 0.024049636673779358,
+    "log10_error_interior": 0.02893113474847718,
+    "energy_ratio_shield": 0.9917310789406302,
+    "energy_ratio_phantom": 0.9978036320162817
+   },
+   "baseline": {
+    "gamma_phantom": 0.463254593175853,
+    "gamma_shield": 0.5300751879699248,
+    "high_dose_error_percent": 38.69080173491851,
+    "log10_error": 0.09499465830719563,
+    "log10_error_interface": 0.07970916390762575,
+    "log10_error_interior": 0.09557500118025226,
+    "energy_ratio_shield": 0.8870162122533317,
+    "energy_ratio_phantom": 1.347206463445793
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9826839826839827,
+    "gamma_shield": 0.9958847736625515
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9789891242980957,
+    "gamma_shape_distance": 0.08109354972839355,
+    "neutron_total_ratio": 0.9546717405319214,
+    "neutron_shape_distance": 0.03423190116882324
+   },
+   "coverage": {
+    "1sigma": 0.6816988785492722,
+    "2sigma": 0.9546647578143641
+   },
+   "geant4_core_seconds": 233.63
+  },
+  {
+   "id": "n0056",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.9462517680339463,
+    "gamma_shield": 0.7311475409836066,
+    "high_dose_error_percent": 5.4273706026461745,
+    "log10_error": 0.03613357599607473,
+    "log10_error_interface": 0.03390095015186777,
+    "log10_error_interior": 0.03632646322158521,
+    "energy_ratio_shield": 0.9374482013412057,
+    "energy_ratio_phantom": 1.0046741973446933
+   },
+   "baseline": {
+    "gamma_phantom": 0.5884016973125884,
+    "gamma_shield": 0.419672131147541,
+    "high_dose_error_percent": 25.38703566464251,
+    "log10_error": 0.08753286069247376,
+    "log10_error_interface": 0.08662711916452466,
+    "log10_error_interior": 0.08761111713323912,
+    "energy_ratio_shield": 0.9370836964879626,
+    "energy_ratio_phantom": 1.1685467552755708
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9685714285714285,
+    "gamma_shield": 0.9901960784313726
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9657196998596191,
+    "gamma_shape_distance": 0.1094302088022232,
+    "neutron_total_ratio": 0.9887151718139648,
+    "neutron_shape_distance": 0.023778161033988
+   },
+   "coverage": {
+    "1sigma": 0.6377783740273678,
+    "2sigma": 0.9219211161792327
+   },
+   "geant4_core_seconds": 198.01
+  },
+  {
+   "id": "n0068",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.07928802588996764,
+    "gamma_shield": 0.8734756097560976,
+    "high_dose_error_percent": 40.862471477413926,
+    "log10_error": 0.11346101644831544,
+    "log10_error_interface": 0.13376116412658837,
+    "log10_error_interior": 0.11147760232426175,
+    "energy_ratio_shield": 1.1420344115961918,
+    "energy_ratio_phantom": 1.4848022539043864
+   },
+   "baseline": {
+    "gamma_phantom": 0.0,
+    "gamma_shield": 0.5015243902439024,
+    "high_dose_error_percent": 454.3468239331358,
+    "log10_error": 0.31538001685794664,
+    "log10_error_interface": 0.25419330217821706,
+    "log10_error_interior": 0.3213582722144512,
+    "energy_ratio_shield": 1.1096988636183245,
+    "energy_ratio_phantom": 5.6931312512552035
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9956896551724138,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.9125523567199707,
+    "gamma_shape_distance": 0.10516156256198883,
+    "neutron_total_ratio": 1.6257489919662476,
+    "neutron_shape_distance": 0.11707544326782227
+   },
+   "coverage": {
+    "1sigma": 0.1550047066206464,
+    "2sigma": 0.3517414496391591
+   },
+   "geant4_core_seconds": 2088.74
+  },
+  {
+   "id": "n0073",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.904707233065442,
+    "gamma_shield": 0.815,
+    "high_dose_error_percent": 7.587581527326632,
+    "log10_error": 0.06229879414707336,
+    "log10_error_interface": 0.09103452671358467,
+    "log10_error_interior": 0.060034300747945905,
+    "energy_ratio_shield": 1.114070515191164,
+    "energy_ratio_phantom": 0.931837689923472
+   },
+   "baseline": {
+    "gamma_phantom": 0.269804822043628,
+    "gamma_shield": 0.055,
+    "high_dose_error_percent": 54.71638220448164,
+    "log10_error": 0.17837045329578838,
+    "log10_error_interface": 0.18917277046946232,
+    "log10_error_interior": 0.17751918012139,
+    "energy_ratio_shield": 0.6922105971940474,
+    "energy_ratio_phantom": 1.4870013001649809
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9902080783353733,
+    "gamma_shield": 0.9791666666666666
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.110352873802185,
+    "gamma_shape_distance": 0.17845772206783295,
+    "neutron_total_ratio": 0.8423499464988708,
+    "neutron_shape_distance": 0.08989504724740982
+   },
+   "coverage": {
+    "1sigma": 0.43502958579881656,
+    "2sigma": 0.7732544378698225
+   },
+   "geant4_core_seconds": 711.5600000000001
+  },
+  {
+   "id": "n0082",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.998211091234347,
+    "gamma_shield": 0.6962025316455697,
+    "high_dose_error_percent": 4.769214028449965,
+    "log10_error": 0.04109094916066057,
+    "log10_error_interface": 0.08935574460196766,
+    "log10_error_interior": 0.03639683121930775,
+    "energy_ratio_shield": 0.9468089304934632,
+    "energy_ratio_phantom": 0.993729879460487
+   },
+   "baseline": {
+    "gamma_phantom": 0.32737030411449014,
+    "gamma_shield": 0.17721518987341772,
+    "high_dose_error_percent": 30.29877358110139,
+    "log10_error": 0.14314527858693857,
+    "log10_error_interface": 0.19466911320357339,
+    "log10_error_interior": 0.13813418925185875,
+    "energy_ratio_shield": 0.7260944329819602,
+    "energy_ratio_phantom": 0.7264925073253998
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9984662576687117,
+    "gamma_shield": 0.987012987012987
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9008737802505493,
+    "gamma_shape_distance": 0.10499328374862671,
+    "neutron_total_ratio": 0.9390423893928528,
+    "neutron_shape_distance": 0.053144343197345734
+   },
+   "coverage": {
+    "1sigma": 0.6909090909090909,
+    "2sigma": 0.9174366616989568
+   },
+   "geant4_core_seconds": 177.46
+  },
+  {
+   "id": "n0095",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.7647058823529411,
+    "gamma_shield": 0.6831831831831832,
+    "high_dose_error_percent": 11.53850207827508,
+    "log10_error": 0.07023251251235298,
+    "log10_error_interface": 0.049627573658385306,
+    "log10_error_interior": 0.07155398592148966,
+    "energy_ratio_shield": 1.0108270856283628,
+    "energy_ratio_phantom": 0.8976369499397632
+   },
+   "baseline": {
+    "gamma_phantom": 0.05588235294117647,
+    "gamma_shield": 0.16516516516516516,
+    "high_dose_error_percent": 60.228514927062115,
+    "log10_error": 0.4431872980135279,
+    "log10_error_interface": 0.36613646109496795,
+    "log10_error_interior": 0.4481288677288958,
+    "energy_ratio_shield": 2.389704347537728,
+    "energy_ratio_phantom": 0.41450002849581696
+   },
+   "ceiling": {
+    "gamma_phantom": 1.0,
+    "gamma_shield": 0.7867298578199052
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9145449995994568,
+    "gamma_shape_distance": 0.10785678029060364,
+    "neutron_total_ratio": 1.0812441110610962,
+    "neutron_shape_distance": 0.07041548192501068
+   },
+   "coverage": {
+    "1sigma": 0.5201361315938741,
+    "2sigma": 0.8349404424276801
+   },
+   "geant4_core_seconds": 71.79
+  },
+  {
+   "id": "n0116",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 1.0,
+    "gamma_shield": 0.8352668213457076,
+    "high_dose_error_percent": 4.466873788375109,
+    "log10_error": 0.041871366151161875,
+    "log10_error_interface": 0.07842517304740804,
+    "log10_error_interior": 0.037425980701108724,
+    "energy_ratio_shield": 0.9464891921659352,
+    "energy_ratio_phantom": 0.9915031781582287
+   },
+   "baseline": {
+    "gamma_phantom": 0.0,
+    "gamma_shield": 0.4013921113689095,
+    "high_dose_error_percent": 127.65882341949735,
+    "log10_error": 0.22571942271045792,
+    "log10_error_interface": 0.24943766562267847,
+    "log10_error_interior": 0.22283502350571974,
+    "energy_ratio_shield": 0.76968790056122,
+    "energy_ratio_phantom": 2.231780325112841
+   },
+   "ceiling": {
+    "gamma_phantom": 1.0,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.8534049391746521,
+    "gamma_shape_distance": 0.049612581729888916,
+    "neutron_total_ratio": 1.2389143705368042,
+    "neutron_shape_distance": 0.07464057207107544
+   },
+   "coverage": {
+    "1sigma": 0.6079295154185022,
+    "2sigma": 0.8796806167400881
+   },
+   "geant4_core_seconds": 1312.6399999999999
+  },
+  {
+   "id": "n0124",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 1.0,
+    "gamma_shield": 0.7147766323024055,
+    "high_dose_error_percent": 4.9840101957252365,
+    "log10_error": 0.060598728469023415,
+    "log10_error_interface": 0.0825705528816953,
+    "log10_error_interior": 0.0529098674823151,
+    "energy_ratio_shield": 0.9063496022654638,
+    "energy_ratio_phantom": 0.9833336698736385
+   },
+   "baseline": {
+    "gamma_phantom": 0.41455696202531644,
+    "gamma_shield": 0.006872852233676976,
+    "high_dose_error_percent": 29.01360591660211,
+    "log10_error": 0.27322694703117617,
+    "log10_error_interface": 0.3804957602962669,
+    "log10_error_interior": 0.235689098420145,
+    "energy_ratio_shield": 0.49394616303165156,
+    "energy_ratio_phantom": 0.6962867875067427
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9967320261437909,
+    "gamma_shield": 0.9942363112391931
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.8764364719390869,
+    "gamma_shape_distance": 0.029314864426851273,
+    "neutron_total_ratio": 0.840790867805481,
+    "neutron_shape_distance": 0.0841977447271347
+   },
+   "coverage": {
+    "1sigma": 0.6776510350654837,
+    "2sigma": 0.9231094212082805
+   },
+   "geant4_core_seconds": 536.02
+  },
+  {
+   "id": "n0131",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.7860294117647059,
+    "gamma_shield": 0.9427083333333334,
+    "high_dose_error_percent": 11.20743144717626,
+    "log10_error": 0.03010361584935958,
+    "log10_error_interface": 0.030612906233232245,
+    "log10_error_interior": 0.0300848745471629,
+    "energy_ratio_shield": 0.9961243207067959,
+    "energy_ratio_phantom": 1.0059315450975352
+   },
+   "baseline": {
+    "gamma_phantom": 0.23970588235294119,
+    "gamma_shield": 0.359375,
+    "high_dose_error_percent": 61.796486106187864,
+    "log10_error": 0.1589800823505132,
+    "log10_error_interface": 0.3036841178288035,
+    "log10_error_interior": 0.15365478157750515,
+    "energy_ratio_shield": 0.8407834109855078,
+    "energy_ratio_phantom": 1.557938741187423
+   },
+   "ceiling": {
+    "gamma_phantom": 0.7501652346331791,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.9956616759300232,
+    "gamma_shape_distance": 0.021072283387184143,
+    "neutron_total_ratio": 1.0267590284347534,
+    "neutron_shape_distance": 0.017019666731357574
+   },
+   "coverage": {
+    "1sigma": 0.7514413837283792,
+    "2sigma": 0.9791800128122998
+   },
+   "geant4_core_seconds": 1645.29
+  },
+  {
+   "id": "n0139",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.9884615384615385,
+    "gamma_shield": 0.7853658536585366,
+    "high_dose_error_percent": 6.775838969611351,
+    "log10_error": 0.05646301865472631,
+    "log10_error_interface": 0.054219444164446115,
+    "log10_error_interior": 0.05692928458803411,
+    "energy_ratio_shield": 0.9210346424772109,
+    "energy_ratio_phantom": 0.9477012033317184
+   },
+   "baseline": {
+    "gamma_phantom": 0.038461538461538464,
+    "gamma_shield": 0.04878048780487805,
+    "high_dose_error_percent": 58.860795039443616,
+    "log10_error": 0.36002935305766925,
+    "log10_error_interface": 0.4347225955948819,
+    "log10_error_interior": 0.34450639422823015,
+    "energy_ratio_shield": 0.46737945113910817,
+    "energy_ratio_phantom": 0.4431934497755768
+   },
+   "ceiling": {
+    "gamma_phantom": 1.0,
+    "gamma_shield": 0.9846153846153847
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.909328818321228,
+    "gamma_shape_distance": 0.0380132757127285,
+    "neutron_total_ratio": 0.9127419590950012,
+    "neutron_shape_distance": 0.10295141488313675
+   },
+   "coverage": {
+    "1sigma": 0.5930232558139535,
+    "2sigma": 0.9167686658506732
+   },
+   "geant4_core_seconds": 118.27
+  },
+  {
+   "id": "n0145",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.9955621301775148,
+    "gamma_shield": 0.9159891598915989,
+    "high_dose_error_percent": 7.54885246235351,
+    "log10_error": 0.05795176281918545,
+    "log10_error_interface": 0.05418069694612288,
+    "log10_error_interior": 0.05873918779935063,
+    "energy_ratio_shield": 0.9870323160518292,
+    "energy_ratio_phantom": 0.9875986199683985
+   },
+   "baseline": {
+    "gamma_phantom": 0.8579881656804734,
+    "gamma_shield": 0.7425474254742548,
+    "high_dose_error_percent": 16.246085535740292,
+    "log10_error": 0.09638803889270275,
+    "log10_error_interface": 0.08928652319280715,
+    "log10_error_interior": 0.09787088454941038,
+    "energy_ratio_shield": 0.8359160105038161,
+    "energy_ratio_phantom": 0.9876721285632993
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9933444259567388,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.987204372882843,
+    "gamma_shape_distance": 0.11385247111320496,
+    "neutron_total_ratio": 1.0078550577163696,
+    "neutron_shape_distance": 0.09965324401855469
+   },
+   "coverage": {
+    "1sigma": 0.49370479507098847,
+    "2sigma": 0.7945352263594964
+   },
+   "geant4_core_seconds": 376.02
+  },
+  {
+   "id": "n0146",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.9457142857142857,
+    "gamma_shield": 0.6398305084745762,
+    "high_dose_error_percent": 7.056552524403549,
+    "log10_error": 0.07719565616114245,
+    "log10_error_interface": 0.050389660588366296,
+    "log10_error_interior": 0.07930806884827118,
+    "energy_ratio_shield": 1.0444539810875746,
+    "energy_ratio_phantom": 0.9456464586684504
+   },
+   "baseline": {
+    "gamma_phantom": 0.017142857142857144,
+    "gamma_shield": 0.1596045197740113,
+    "high_dose_error_percent": 58.22449702200756,
+    "log10_error": 0.4683654149582687,
+    "log10_error_interface": 0.4202872890162125,
+    "log10_error_interior": 0.47215415697553975,
+    "energy_ratio_shield": 3.082873878765498,
+    "energy_ratio_phantom": 0.43953965873888934
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9946666666666667,
+    "gamma_shield": 0.7599486521181001
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.92960524559021,
+    "gamma_shape_distance": 0.17887002229690552,
+    "neutron_total_ratio": 0.9461590647697449,
+    "neutron_shape_distance": 0.024098936468362808
+   },
+   "coverage": {
+    "1sigma": 0.5816455696202532,
+    "2sigma": 0.8873417721518987
+   },
+   "geant4_core_seconds": 108.36
+  },
+  {
+   "id": "n0147",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.9531722054380665,
+    "gamma_shield": 0.2647814910025707,
+    "high_dose_error_percent": 4.765920943540267,
+    "log10_error": 0.0641260500761477,
+    "log10_error_interface": 0.11901439561914492,
+    "log10_error_interior": 0.05932292482175341,
+    "energy_ratio_shield": 0.8732803982390362,
+    "energy_ratio_phantom": 0.9938037479057266
+   },
+   "baseline": {
+    "gamma_phantom": 0.5876132930513596,
+    "gamma_shield": 0.2596401028277635,
+    "high_dose_error_percent": 27.945530531506364,
+    "log10_error": 0.08806320969772857,
+    "log10_error_interface": 0.07792124792480057,
+    "log10_error_interior": 0.0889507089125838,
+    "energy_ratio_shield": 0.8625596485546401,
+    "energy_ratio_phantom": 1.1747158808459228
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9813218390804598,
+    "gamma_shield": 0.9857549857549858
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.7662674188613892,
+    "gamma_shape_distance": 0.16263705492019653,
+    "neutron_total_ratio": 1.079176902770996,
+    "neutron_shape_distance": 0.03653751313686371
+   },
+   "coverage": {
+    "1sigma": 0.5150958256760304,
+    "2sigma": 0.7629299028616435
+   },
+   "geant4_core_seconds": 255.35
+  },
+  {
+   "id": "n0178",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.9910581222056631,
+    "gamma_shield": 0.9090909090909091,
+    "high_dose_error_percent": 8.159934479100373,
+    "log10_error": 0.05547370264149192,
+    "log10_error_interface": 0.0849836341526262,
+    "log10_error_interior": 0.0490685202198844,
+    "energy_ratio_shield": 0.971532931077516,
+    "energy_ratio_phantom": 0.9843375232621508
+   },
+   "baseline": {
+    "gamma_phantom": 0.8643815201192251,
+    "gamma_shield": 0.23376623376623376,
+    "high_dose_error_percent": 15.94440706606964,
+    "log10_error": 0.10045717753347007,
+    "log10_error_interface": 0.16393657092778552,
+    "log10_error_interior": 0.08667886319123362,
+    "energy_ratio_shield": 0.7506768554959107,
+    "energy_ratio_phantom": 0.9362865595849901
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9944852941176471,
+    "gamma_shield": 0.9934640522875817
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.8059929013252258,
+    "gamma_shape_distance": 0.11570324748754501,
+    "neutron_total_ratio": 0.9543137550354004,
+    "neutron_shape_distance": 0.08151935786008835
+   },
+   "coverage": {
+    "1sigma": 0.532258064516129,
+    "2sigma": 0.833242208857299
+   },
+   "geant4_core_seconds": 390.19
+  },
+  {
+   "id": "n0184",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 1.0,
+    "gamma_shield": 0.8961038961038961,
+    "high_dose_error_percent": 5.085645754362328,
+    "log10_error": 0.05665120455972067,
+    "log10_error_interface": 0.05133872268148039,
+    "log10_error_interior": 0.057156722421763284,
+    "energy_ratio_shield": 1.0344261321170518,
+    "energy_ratio_phantom": 1.0192719971819777
+   },
+   "baseline": {
+    "gamma_phantom": 0.03802281368821293,
+    "gamma_shield": 0.15584415584415584,
+    "high_dose_error_percent": 66.38108019632753,
+    "log10_error": 0.4737672054564311,
+    "log10_error_interface": 0.31948026272704483,
+    "log10_error_interior": 0.4884485214182731,
+    "energy_ratio_shield": 0.503171476565103,
+    "energy_ratio_phantom": 0.34398456953806206
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9923954372623575,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.4173762798309326,
+    "gamma_shape_distance": 0.3648863434791565,
+    "neutron_total_ratio": 0.8855211138725281,
+    "neutron_shape_distance": 0.07844080775976181
+   },
+   "coverage": {
+    "1sigma": 0.6335299073294018,
+    "2sigma": 0.9123841617523167
+   },
+   "geant4_core_seconds": 113.23
+  },
+  {
+   "id": "n0185",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.9156785243741765,
+    "gamma_shield": 0.8726708074534162,
+    "high_dose_error_percent": 7.725009197440635,
+    "log10_error": 0.047714792600389765,
+    "log10_error_interface": 0.06582548625039422,
+    "log10_error_interior": 0.04466995362026605,
+    "energy_ratio_shield": 0.9806168236095155,
+    "energy_ratio_phantom": 0.9426766673252103
+   },
+   "baseline": {
+    "gamma_phantom": 0.6693017127799736,
+    "gamma_shield": 0.6180124223602484,
+    "high_dose_error_percent": 24.520367785649892,
+    "log10_error": 0.08267515972138607,
+    "log10_error_interface": 0.11475612299437565,
+    "log10_error_interior": 0.07728158575706748,
+    "energy_ratio_shield": 0.9116008803943942,
+    "energy_ratio_phantom": 1.2298105059958866
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9959677419354839,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 0.8781627416610718,
+    "gamma_shape_distance": 0.12315097451210022,
+    "neutron_total_ratio": 0.9960227608680725,
+    "neutron_shape_distance": 0.1302056461572647
+   },
+   "coverage": {
+    "1sigma": 0.5103512444754594,
+    "2sigma": 0.8567108629913933
+   },
+   "geant4_core_seconds": 490.85
+  },
+  {
+   "id": "n0193",
+   "particle": "neutron",
+   "unet": {
+    "gamma_phantom": 0.9936440677966102,
+    "gamma_shield": 0.8253012048192772,
+    "high_dose_error_percent": 5.32379073097543,
+    "log10_error": 0.04100244982136793,
+    "log10_error_interface": 0.04282909450169316,
+    "log10_error_interior": 0.040539849314977006,
+    "energy_ratio_shield": 1.0556161931879053,
+    "energy_ratio_phantom": 0.9692156790024228
+   },
+   "baseline": {
+    "gamma_phantom": 0.8728813559322034,
+    "gamma_shield": 0.677710843373494,
+    "high_dose_error_percent": 15.232369996866543,
+    "log10_error": 0.07997073414613995,
+    "log10_error_interface": 0.11679142190392348,
+    "log10_error_interior": 0.07064586764558618,
+    "energy_ratio_shield": 1.0785316546089414,
+    "energy_ratio_phantom": 0.8907728181662794
+   },
+   "ceiling": {
+    "gamma_phantom": 0.9953271028037384,
+    "gamma_shield": 1.0
+   },
+   "spectrum": {
+    "gamma_total_ratio": 1.050349235534668,
+    "gamma_shape_distance": 0.09928138554096222,
+    "neutron_total_ratio": 1.006116271018982,
+    "neutron_shape_distance": 0.05165768414735794
+   },
+   "coverage": {
+    "1sigma": 0.62574010595201,
+    "2sigma": 0.9258335930196323
+   },
+   "geant4_core_seconds": 217.79999999999998
+  }
+ ]
+}

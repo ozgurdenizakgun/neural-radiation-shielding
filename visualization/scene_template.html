@@ -145,7 +145,7 @@ const TEXT = {
     source: "Source", pass: "Gamma pass rate, 3% / 5 mm", total: "Shield thickness", cpu: "Geant4 CPU time",
     doseUnit: "Dose [Gy / primary]", diffUnit: "U-Net / Geant4 − 1", gap: "gap", ratio: "U-Net / Geant4",
     fallback: "This browser does not support WebGL2, so the 3D view is unavailable. The charts still work.",
-    note: (d) => `Geant4 is the reference; the U-Net result is the mean of ${d.models} model${d.models > 1 ? "s" : ""} with MC Dropout. Scenarios come from the ${d.split} split and are ranked by gamma pass rate, so the worst one is included on purpose. Voxels are 10 × 10 × 5 mm. Drag to rotate, scroll to zoom, click the depth chart to move the slice. Colours saturate at ±30% in the difference view, and much of its voxel-to-voxel speckle is Geant4 noise.`,
+    note: (d) => `Geant4 is the reference; the U-Net result is the mean of ${d.models} model${d.models > 1 ? "s" : ""} with MC Dropout. Scenarios come from the ${d.split} split and are ranked by gamma pass rate, so the worst one is included on purpose. Optimizer results were simulated separately. Voxels are 10 × 10 × 5 mm. Drag to rotate, scroll to zoom, click the depth chart to move the slice. Colours saturate at ±30% in the difference view, and much of its voxel-to-voxel speckle is Geant4 noise.`,
     G4_Pb: "Lead", G4_W: "Tungsten", G4_CONCRETE: "Concrete", G4_POLYETHYLENE: "Polyethylene", PE_B4C_5: "PE + 5% B₄C", PE_B4C_20: "PE + 20% B₄C", G4_AIR: "Air" },
   tr: { title: "Katmanlı radyasyon zırhı: 3B doz sahnesi", scenario: "Senaryo", iso: "İzometrik", side: "Yan", front: "Ön",
     quantity: "Gösterilen doz", difference: "Fark", depth: "Derinlik kesiti", cut: "Kesit düzlemi", explode: "Katmanları ayır",
@@ -155,7 +155,7 @@ const TEXT = {
     source: "Kaynak", pass: "Gamma geçme oranı, %3 / 5 mm", total: "Zırh kalınlığı", cpu: "Geant4 işlemci süresi",
     doseUnit: "Doz [Gy / birincil]", diffUnit: "U-Net / Geant4 − 1", gap: "aralık", ratio: "U-Net / Geant4",
     fallback: "Bu tarayıcı WebGL2 desteklemediği için 3B görünüm açılamıyor. Grafikler yine de çalışır.",
-    note: (d) => `Referans Geant4'tür; U-Net sonucu ${d.models} modelin MC Dropout ile ortalamasıdır. Senaryolar ${d.split} bölümündendir ve gamma geçme oranına göre sıralanmıştır; en kötüsü bilerek gösterilir. Vokseller 10 × 10 × 5 mm'dir. Döndürmek için sürükleyin, yakınlaştırmak için tekerleği kullanın, kesiti taşımak için derinlik grafiğine tıklayın. Fark görünümünde renkler ±%30'da doyar; vokselden voksele değişen benekler büyük ölçüde Geant4 gürültüsüdür.`,
+    note: (d) => `Referans Geant4'tür; U-Net sonucu ${d.models} modelin MC Dropout ile ortalamasıdır. Senaryolar ${d.split} bölümündendir ve gamma geçme oranına göre sıralanmıştır; en kötüsü bilerek gösterilir. Optimizasyon sonuçları ayrıca simüle edilmiştir. Vokseller 10 × 10 × 5 mm'dir. Döndürmek için sürükleyin, yakınlaştırmak için tekerleği kullanın, kesiti taşımak için derinlik grafiğine tıklayın. Fark görünümünde renkler ±%30'da doyar; vokselden voksele değişen benekler büyük ölçüde Geant4 gürültüsüdür.`,
     G4_Pb: "Kurşun", G4_W: "Tungsten", G4_CONCRETE: "Beton", G4_POLYETHYLENE: "Polietilen", PE_B4C_5: "PE + %5 B₄C", PE_B4C_20: "PE + %20 B₄C", G4_AIR: "Hava" },
 };
 const COLORS = { G4_Pb: "#66727f", G4_W: "#3d4450", G4_CONCRETE: "#b5aea0", G4_POLYETHYLENE: "#f0e6c8",
